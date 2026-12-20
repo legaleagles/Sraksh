@@ -1,0 +1,168 @@
+{
+ "whatsapp": "919959723800",
+ "notice": "Christmas gift boxes are here. Order by 23 Dec.",
+ "items": [
+  {
+   "section": "muffins",
+   "name": "Vanilla muffin",
+   "price": 30,
+   "note": "",
+   "art": "muffin",
+   "colour": "#F2D28B",
+   "available": true
+  },
+  {
+   "section": "muffins",
+   "name": "Chocolate muffin",
+   "price": 40,
+   "note": "",
+   "art": "muffin",
+   "colour": "#6B3A2A",
+   "available": true
+  },
+  {
+   "section": "muffins",
+   "name": "Choco chips muffin",
+   "price": 45,
+   "note": "",
+   "art": "muffin",
+   "colour": "#D9A15B",
+   "available": true
+  },
+  {
+   "section": "muffins",
+   "name": "Tutti-frutti muffin",
+   "price": 40,
+   "note": "",
+   "art": "muffin",
+   "colour": "#F0C36B",
+   "available": true
+  },
+  {
+   "section": "muffins",
+   "name": "Dry fruits muffin",
+   "price": 50,
+   "note": "",
+   "art": "muffin",
+   "colour": "#C98B4E",
+   "available": true
+  },
+  {
+   "section": "cookies",
+   "name": "Healthy cookies, 250 g",
+   "price": 450,
+   "note": "Brain and immunity booster",
+   "art": "cookie",
+   "colour": "#C88A4A",
+   "available": true
+  },
+  {
+   "section": "cookies",
+   "name": "Healthy cookies, 500 g",
+   "price": 850,
+   "note": "Brain and immunity booster",
+   "art": "cookie",
+   "colour": "#C88A4A",
+   "available": true
+  },
+  {
+   "section": "cookies",
+   "name": "Healthy cookies, 1 kg",
+   "price": 1500,
+   "note": "Best value",
+   "art": "cookie",
+   "colour": "#C88A4A",
+   "available": true
+  },
+  {
+   "section": "cakes",
+   "name": "Designer / custom cake",
+   "price": null,
+   "note": "Tell us the flavour, size and design",
+   "art": "cake",
+   "colour": "#F4A3BD",
+   "available": true
+  },
+  {
+   "section": "cakes",
+   "name": "Cupcakes (minimum 10)",
+   "price": null,
+   "note": "Eggless. Price depends on design",
+   "art": "muffin",
+   "colour": "#F4A3BD",
+   "available": true
+  },
+  {
+   "section": "cakes",
+   "name": "Tub cakes",
+   "price": null,
+   "note": "Cake layers in a jar",
+   "art": "jar",
+   "colour": "#8A4B33",
+   "available": true
+  },
+  {
+   "section": "kits",
+   "name": "Teddy & friends kit",
+   "price": null,
+   "note": "2 figures + 5 colours",
+   "art": "kit",
+   "colour": "#F7C948",
+   "available": true
+  },
+  {
+   "section": "kits",
+   "name": "Bus & car kit",
+   "price": null,
+   "note": "2 figures + 5 colours",
+   "art": "kit",
+   "colour": "#4FC1C6",
+   "available": true
+  },
+  {
+   "section": "kits",
+   "name": "Train & jeep kit",
+   "price": null,
+   "note": "2 figures + 5 colours",
+   "art": "kit",
+   "colour": "#C92A62",
+   "available": true
+  },
+  {
+   "section": "kits",
+   "name": "Dinosaur kit",
+   "price": null,
+   "note": "4 figures + colours",
+   "art": "kit",
+   "colour": "#7BA05B",
+   "available": true
+  },
+  {
+   "section": "boxes",
+   "name": "Christmas box",
+   "price": null,
+   "note": "6 muffins + 250 g healthy cookies, gift-packed",
+   "art": "box",
+   "colour": "#C92A62",
+   "available": true
+  },
+  {
+   "section": "boxes",
+   "name": "Kids’ gift box",
+   "price": null,
+   "note": "1 painting kit + 2 cupcakes",
+   "art": "box",
+   "colour": "#4FC1C6",
+   "available": true
+  },
+  {
+   "section": "boxes",
+   "name": "Birthday party package",
+   "price": null,
+   "note": "Cake + cupcakes + a painting kit for every child",
+   "art": "cake",
+   "colour": "#F7C948",
+   "available": true
+  }
+ ]
+}

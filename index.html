@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sraksh order page</title>
+<meta name="claude:search" content="An order page for a small home bakery called Sraksh, selling eggless muffins, healthy cookies, cakes and DIY painting kits. Visitors tap items to build an order, pick a date and send the order to the baker on WhatsApp with one button. Pink and maroon design with drawn cupcakes and cookies, like a neighbourhood bakery menu or shop catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF7EF,#1F1218);--card:light-dark(#FFFDF9,#2B1A22);--ink:light-dark(#3F2530,#F6E7EC);--soft:light-dark(#7A5562,#C9AAB5);--maroon:light-dark(#6B1E3A,#4A1428);--pink:light-dark(#C92A62,#FF7AA6);--blush:light-dark(#FCE3EA,#3A2230);--gold:#F7C948;--line:light-dark(#F0D7DF,#45303A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:Fredoka,'Nunito Sans',sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#6B1E3A;color:#FFF7EF}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:36px 32px}
+.hero h1{font-size:clamp(44px,8vw,72px);font-weight:700;color:#FF8FB4}
+.hero .tag{font-family:Fredoka,sans-serif;font-size:clamp(22px,3.2vw,30px);font-weight:500;margin:6px 0 14px}
+.hero p{margin:0 0 16px;max-width:34em;color:#F6DCE5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#8A2D50;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.chips span.y{background:var(--gold);color:#4A1428}
+.hero svg{width:100%;height:auto;max-height:300px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:190px}}
+</style>
+<header class="hero">
+<div class="wrap">
+<div>
+<h1>Sraksh</h1>
+<div class="tag">Enhancing your occasions</div>
+<p>Homemade cakes, cupcakes and muffins, healthy cookies, and DIY painting kits for kids. Tap what you’d like and send your order on WhatsApp in one go.</p>
+<div class="chips"><span class="y">Muffins &amp; cupcakes are eggless</span><span>Order 2 days ahead</span><span>Flat B711</span></div>
+</div>
+<svg viewBox="0 0 420 300" role="img" aria-label="Drawing of a cake, a cupcake, a stack of cookies and a paint palette">
+<ellipse cx="210" cy="272" rx="200" ry="18" fill="#57172F"/>
+<g transform="translate(18 92)"><rect x="0" y="70" width="150" height="100" rx="14" fill="#F8D7E1"/><rect x="0" y="70" width="150" height="34" rx="14" fill="#6B3A2A"/><path d="M0 96 q12 22 24 0 q12 26 26 0 q12 20 24 0 q12 24 26 0 q12 18 24 0 q12 22 26 0 v-20 h-150z" fill="#6B3A2A"/><rect x="0" y="128" width="150" height="10" fill="#F4A3BD"/><rect x="70" y="30" width="10" height="40" rx="4" fill="#FFF7EF"/><path d="M75 8 q12 14 0 24 q-12 -10 0 -24z" fill="#F7C948"/><circle cx="30" cy="64" r="8" fill="#C92A62"/><circle cx="120" cy="64" r="8" fill="#C92A62"/></g>
+<g transform="translate(170 120)"><path d="M10 70 h84 l-12 70 h-60z" fill="#F4A3BD"/><path d="M28 70 l6 70 M46 70 l2 70 M64 70 l-2 70 M80 70 l-6 70" stroke="#E07C9E" stroke-width="4"/><path d="M2 72 q-6 -40 30 -46 q10 -30 40 -18 q36 -6 34 34 q10 18 -6 30z" fill="#FFF1D6"/><path d="M24 40 q20 -10 38 4" stroke="#F7C948" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="52" cy="2" r="11" fill="#C92A62"/><rect x="38" y="52" width="8" height="4" rx="2" fill="#4FC1C6"/><rect x="70" y="44" width="8" height="4" rx="2" fill="#F7C948"/><rect x="20" y="58" width="8" height="4" rx="2" fill="#C92A62"/></g>
+<g transform="translate(296 150)"><ellipse cx="54" cy="96" rx="54" ry="16" fill="#B87333"/><ellipse cx="54" cy="88" rx="54" ry="16" fill="#D49A5A"/><ellipse cx="54" cy="70" rx="50" ry="15" fill="#B87333"/><ellipse cx="54" cy="62" rx="50" ry="15" fill="#D49A5A"/><ellipse cx="54" cy="44" rx="46" ry="14" fill="#B87333"/><ellipse cx="54" cy="37" rx="46" ry="14" fill="#D49A5A"/><circle cx="38" cy="34" r="4" fill="#5A2E1A"/><circle cx="64" cy="40" r="4" fill="#5A2E1A"/><circle cx="54" cy="30" r="3" fill="#7BA05B"/><circle cx="30" cy="62" r="4" fill="#5A2E1A"/><circle cx="76" cy="60" r="4" fill="#5A2E1A"/></g>
+<g transform="translate(300 24)"><path d="M10 50 q-10 -40 40 -46 q56 -6 60 40 q2 26 -26 26 q-14 0 -14 14 q0 16 -24 14 q-40 -4 -36 -48z" fill="#FFF1D6"/><circle cx="34" cy="30" r="9" fill="#C92A62"/><circle cx="60" cy="20" r="9" fill="#4FC1C6"/><circle cx="86" cy="32" r="9" fill="#F7C948"/><circle cx="32" cy="58" r="9" fill="#3B4FD8"/><ellipse cx="66" cy="54" rx="7" ry="5" fill="#57172F"/></g>
+</svg>
+</div>
+</header>
+
+<style>
+.fest{background:var(--gold);color:#4A1428}
+.fest .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:14px}
+.fest b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.fest a{color:#4A1428;font-weight:800}
+</style>
+<div class="fest"><div class="wrap"><b>Christmas gift boxes are here. Order by 23 Dec.</b><a href="#boxes" data-tab="boxes">See the boxes ›</a></div></div>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#FFFDF9}
+main{padding-block:20px 12px}
+.cat{margin:0 0 28px;scroll-margin-top:72px}
+.cat h2{font-size:clamp(26px,4vw,36px);color:var(--pink);font-weight:600}
+.cat .sub{color:var(--soft);margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
+.item.on{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink) inset}
+.item svg{width:76px;height:76px;background:var(--blush);border-radius:18px;padding:6px}
+.item h3{font-size:20px;font-weight:600}
+.item .note{color:var(--soft);font-size:14px;margin:2px 0 8px;line-height:1.35}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font-weight:800;font-size:18px}
+.price.ask{font-size:15px;color:var(--soft)}
+.step{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.step button{width:44px;height:44px;border:0;background:transparent;font-size:22px;font-weight:800;color:var(--pink);cursor:pointer}
+.step output{min-width:28px;text-align:center;font-weight:800}
+.add{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--pink);color:#FFFDF9;font-weight:800;cursor:pointer}
+.sample{font-size:13px;color:var(--soft);margin:-6px 0 14px}
+</style>
+<nav class="tabs" aria-label="Menu sections"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="menu"></main>
+
+<style>
+.how{background:var(--blush)}
+.how .wrap{padding-block:28px}
+.how h2{font-size:clamp(24px,3.6vw,32px);color:var(--maroon);font-weight:600;margin-bottom:14px}
+:root[data-theme=dark] .how h2{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .how h2{color:var(--ink)}}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.how li{background:var(--card);border-radius:20px;padding:16px 18px;font-weight:700}
+.how li b{display:block;font-family:Fredoka,sans-serif;font-size:30px;color:var(--pink);line-height:1}
+footer{background:#6B1E3A;color:#F6DCE5}
+footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:#FFF7EF;font-weight:800}
+footer small{display:block;width:100%;color:#C9AAB5}
+</style>
+<section class="how"><div class="wrap">
+<h2>How ordering works</h2>
+<ol>
+<li><b>1</b>Tap the items you want. Items marked “ask” get their price confirmed on WhatsApp.</li>
+<li><b>2</b>Pick a date at least 2 days ahead, pick-up or delivery.</li>
+<li><b>3</b>Press “Send on WhatsApp”. Your order is already typed in.</li>
+<li><b>4</b>Sraksh confirms the order and the price, then bakes it fresh.</li>
+</ol>
+</div></section>
+<footer><div class="wrap">
+<span>WhatsApp: <a href="https://wa.me/919959723800">99597 23800</a></span>
+<span>Pick-up: Flat B711</span>
+<span>All muffins and cupcakes are eggless</span>
+<small>Menu and prices taken from the Sraksh posters, December 2026. Gift box and party prices are confirmed on WhatsApp.</small>
+</div></footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--maroon);color:#FFF7EF;transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.bar b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
+.bar button{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:#4A1428;font-weight:800;font-size:16px;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(31,18,24,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:min(100%,640px);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px 24px}
+.panel h2{font-size:28px;color:var(--pink);font-weight:600}
+.close{float:right;min-width:44px;min-height:44px;border-radius:50%;border:0;background:var(--blush);font-size:22px;font-weight:800;cursor:pointer}
+.lines{list-style:none;padding:0;margin:14px 0;border-top:1px solid var(--line)}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lines .q{color:var(--soft)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:6px}
+.asknote{color:var(--soft);font-size:14px;margin:0 0 14px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:4px;font-weight:700;font-size:14px}
+label.full,fieldset,.send,.copy,.hint{grid-column:1/-1}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+textarea{min-height:70px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:4px}
+legend{font-weight:700;font-size:14px;padding:0;margin-bottom:4px}
+.opts{display:flex;gap:10px}
+.opts label{display:flex;align-items:center;gap:8px;flex:1;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:0 12px;min-height:44px}
+.opts input{min-height:auto}
+.send{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#1FA855;color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.send[aria-disabled=true]{background:#9A8A90;pointer-events:none}
+.copy{min-height:44px;border-radius:999px;border:2px solid var(--line);background:transparent;font-weight:800;cursor:pointer}
+.hint{font-size:14px;color:var(--soft);margin:0}
+@media(max-width:420px){form{grid-template-columns:1fr}}
+</style>
+<div class="bar" id="bar"><div class="wrap"><b id="barTxt"></b><button type="button" id="review">Review order</button></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="panel">
+<button type="button" class="close" id="closeSheet" aria-label="Close">×</button>
+<h2 id="sheetTitle">Your order</h2>
+<ul class="lines" id="lines"></ul>
+<div class="total"><span>Total</span><span id="total"></span></div>
+<p class="asknote" id="askNote"></p>
+<form id="form">
+<label>Your name<input id="name" autocomplete="name" required></label>
+<label>Flat / villa no.<input id="flat" required></label>
+<label>Date needed<input type="date" id="date" required></label>
+<label>Time<select id="slot"><option>Morning</option><option>Afternoon</option><option selected>Evening</option></select></label>
+<fieldset><legend>How do you want it?</legend><div class="opts"><label><input type="radio" name="how" id="pick" value="Pick-up from B711" checked> Pick-up</label><label><input type="radio" name="how" id="drop" value="Deliver to my home"> Deliver</label></div></fieldset>
+<label class="full">Note (message on cake, design, allergies)<textarea id="note"></textarea></label>
+<a class="send" id="send" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+<button type="button" class="copy" id="copy">Copy order text</button>
+<p class="hint" id="hint">Opens WhatsApp to 99597 23800 with your order typed in. Nothing is sent until you press send there.</p>
+</form>
+</div>
+</div>
+
+<script>
+{
+let PHONE='919959723800';
+// The menu lives in menu.json next to this page: edit it on GitHub to change items, prices or the notice.
+// The list below is only a fallback if menu.json can't load.
+const SECTIONS=[
+ {id:'muffins',name:'Muffins',sub:'Eggless, baked fresh. Price per muffin.'},
+ {id:'cookies',name:'Healthy cookies',sub:'No maida. Ragi, seeds and dry fruits. Yummy and crunchy.'},
+ {id:'cakes',name:'Cakes & cupcakes',sub:'Designer and customised cakes. Cupcakes are eggless, minimum 10.'},
+ {id:'kits',name:'DIY painting kits',sub:'Paint-your-own figures with colours included. Great as return gifts. ₹90 or less.'},
+ {id:'boxes',name:'Gift boxes & party',sub:'Ready-made boxes for festivals and birthdays.'}
+];
+let MENU=[
+ ['muffins','Vanilla muffin',30,'','muffin','#F2D28B'],
+ ['muffins','Chocolate muffin',40,'','muffin','#6B3A2A'],
+ ['muffins','Choco chips muffin',45,'','muffin','#D9A15B'],
+ ['muffins','Tutti-frutti muffin',40,'','muffin','#F0C36B'],
+ ['muffins','Dry fruits muffin',50,'','muffin','#C98B4E'],
+ ['cookies','Healthy cookies, 250 g',450,'Brain and immunity booster','cookie','#C88A4A'],
+ ['cookies','Healthy cookies, 500 g',850,'Brain and immunity booster','cookie','#C88A4A'],
+ ['cookies','Healthy cookies, 1 kg',1500,'Best value','cookie','#C88A4A'],
+ ['cakes','Designer / custom cake','','Tell us the flavour, size and design','cake','#F4A3BD'],
+ ['cakes','Cupcakes (minimum 10)','','Eggless. Price depends on design','muffin','#F4A3BD'],
+ ['cakes','Tub cakes','','Cake layers in a jar','jar','#8A4B33'],
+ ['kits','Teddy & friends kit','','2 figures + 5 colours','kit','#F7C948'],
+ ['kits','Bus & car kit','','2 figures + 5 colours','kit','#4FC1C6'],
+ ['kits','Train & jeep kit','','2 figures + 5 colours','kit','#C92A62'],
+ ['kits','Dinosaur kit','','4 figures + colours','kit','#7BA05B'],
+ ['boxes','Christmas box','','6 muffins + 250 g healthy cookies, gift-packed','box','#C92A62'],
+ ['boxes','Kids’ gift box','','1 painting kit + 2 cupcakes','box','#4FC1C6'],
+ ['boxes','Birthday party package','','Cake + cupcakes + a painting kit for every child','cake','#F7C948']
+].map(([sec,name,price,note,art,col],i)=>({id:'i'+i,sec,name,price:price===''?null:+price,note,art,col}));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=c=>/^#[0-9a-f]{3,6}$/i.test(c)?c:'#C88A4A';
+function art(k,c){c=col(c);const v='viewBox="0 0 64 64" aria-hidden="true"';
+ if(k==='muffin')return`<svg ${v}><path d="M12 34h40l-5 24H17z" fill="#F4A3BD"/><path d="M22 34l2 24M32 34v24M42 34l-2 24" stroke="#E07C9E" stroke-width="2"/><path d="M8 36c-3-14 8-20 14-18 3-9 17-10 21-2 10-2 15 8 13 20z" fill="${c}"/><circle cx="24" cy="26" r="2" fill="#FFF7EF" opacity=".8"/><circle cx="38" cy="24" r="2" fill="#FFF7EF" opacity=".8"/><circle cx="31" cy="31" r="2" fill="#4A1428" opacity=".5"/></svg>`;
+ if(k==='cookie')return`<svg ${v}><circle cx="32" cy="34" r="24" fill="${c}"/><circle cx="32" cy="34" r="24" fill="none" stroke="#9C6331" stroke-width="2"/><circle cx="24" cy="26" r="3" fill="#5A2E1A"/><circle cx="40" cy="30" r="3" fill="#5A2E1A"/><circle cx="30" cy="42" r="3" fill="#5A2E1A"/><ellipse cx="42" cy="44" rx="4" ry="2.5" fill="#7BA05B"/><ellipse cx="22" cy="38" rx="3" ry="2" fill="#E8C98A"/></svg>`;
+ if(k==='cake')return`<svg ${v}><rect x="10" y="30" width="44" height="26" rx="5" fill="#FBE3EA"/><path d="M10 34c4 8 8 0 11 6 4 6 7-4 11 2 4 6 7-2 11 4 4 4 7-4 11-2v-8a5 5 0 0 0-5-5H15a5 5 0 0 0-5 5z" fill="${c}"/><rect x="30" y="14" width="4" height="14" rx="2" fill="#6B1E3A"/><path d="M32 4c5 6 0 10 0 10s-5-4 0-10z" fill="#F7C948"/></svg>`;
+ if(k==='jar')return`<svg ${v}><rect x="16" y="10" width="32" height="8" rx="3" fill="#C92A62"/><rect x="14" y="18" width="36" height="40" rx="8" fill="#FCE3EA"/><rect x="18" y="24" width="28" height="9" fill="${c}"/><rect x="18" y="33" width="28" height="7" fill="#FFF1D6"/><rect x="18" y="40" width="28" height="9" fill="${c}"/><rect x="18" y="49" width="28" height="5" fill="#FFF1D6"/></svg>`;
+ if(k==='kit')return`<svg ${v}><path d="M8 30C6 12 26 8 38 9c16 1 22 12 18 22-2 6-10 4-12 9-2 6 0 13-12 13C14 53 9 44 8 30z" fill="#FFF1D6"/><circle cx="20" cy="24" r="5" fill="#C92A62"/><circle cx="33" cy="18" r="5" fill="#4FC1C6"/><circle cx="45" cy="24" r="5" fill="${c}"/><circle cx="19" cy="38" r="5" fill="#3B4FD8"/><circle cx="31" cy="34" r="3" fill="#57172F" opacity=".4"/></svg>`;
+ return`<svg ${v}><rect x="10" y="26" width="44" height="30" rx="4" fill="${c}"/><rect x="7" y="18" width="50" height="11" rx="3" fill="${c}" opacity=".8"/><rect x="29" y="18" width="6" height="38" fill="#F7C948"/><path d="M32 18c-8-12-18-6-12-1 4 3 12 1 12 1zm0 0c8-12 18-6 12-1-4 3-12 1-12 1z" fill="#F7C948"/></svg>`;
+}
+
+const cart={};
+let tab='all';
+const $=id=>document.getElementById(id);
+const rupee=n=>'₹'+n.toLocaleString('en-IN');
+
+function draw(){
+ $('tabs').innerHTML=[{id:'all',name:'All'},...SECTIONS].map(s=>`<button type="button" data-tab="${s.id}" aria-pressed="${tab===s.id}">${esc(s.name)}</button>`).join('');
+ $('menu').innerHTML=SECTIONS.filter(s=>tab==='all'||tab===s.id).map(s=>{
+  const items=MENU.filter(m=>m.sec===s.id);
+  return`<section class="cat" id="${s.id}"><h2>${esc(s.name)}</h2><p class="sub">${esc(s.sub)}</p>${s.id==='boxes'?'<p class="sample">New ideas. Prices are confirmed on WhatsApp.</p>':''}<div class="grid">${items.map(card).join('')}</div></section>`}).join('');
+ sum();
+}
+function card(m){const q=cart[m.id]||0;
+ return`<article class="item${q?' on':''}">${art(m.art,m.col)}<div><h3>${esc(m.name)}</h3>${m.note?`<p class="note">${esc(m.note)}</p>`:''}<div class="buy"><span class="price${m.price==null?' ask':''}">${m.price==null?'Price: ask':rupee(m.price)}</span>${q?`<span class="step"><button type="button" data-dec="${m.id}" aria-label="One less ${esc(m.name)}">−</button><output>${q}</output><button type="button" data-inc="${m.id}" aria-label="One more ${esc(m.name)}">+</button></span>`:`<button type="button" class="add" data-inc="${m.id}">Add</button>`}</div></div></article>`}
+
+function lines(){return MENU.filter(m=>cart[m.id]).map(m=>({m,q:cart[m.id]}))}
+function sum(){
+ const L=lines(),n=L.reduce((a,x)=>a+x.q,0),t=L.reduce((a,x)=>a+(x.m.price||0)*x.q,0),ask=L.some(x=>x.m.price==null);
+ $('bar').classList.toggle('show',n>0);
+ $('barTxt').textContent=n?`${n} item${n>1?'s':''} · ${rupee(t)}${ask?' + ask':''}`:'';
+ $('lines').innerHTML=L.map(x=>`<li><span>${esc(x.m.name)} <span class="q">× ${x.q}</span></span><b>${x.m.price==null?'ask':rupee(x.m.price*x.q)}</b></li>`).join('');
+ $('total').textContent=rupee(t)+(ask?' + items to confirm':'');
+ $('askNote').textContent=ask?'Sraksh will tell you the price of the “ask” items on WhatsApp.':'';
+ link();
+}
+function fmtDate(v){if(!v)return'';const[y,mo,d]=v.split('-').map(Number);return new Date(y,mo-1,d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}
+function text(){
+ const L=lines(),priced=L.filter(x=>x.m.price!=null),ask=L.filter(x=>x.m.price==null),t=priced.reduce((a,x)=>a+x.m.price*x.q,0);
+ const how=document.querySelector('input[name=how]:checked')?.value||'';
+ let s='Hi Sraksh, I would like to order:\n';
+ priced.forEach(x=>s+=`• ${x.m.name} × ${x.q} = ${rupee(x.m.price*x.q)}\n`);
+ if(ask.length){s+='\nPlease tell me the price for:\n';ask.forEach(x=>s+=`• ${x.m.name} × ${x.q}\n`)}
+ if(priced.length)s+=`\nTotal so far: ${rupee(t)}\n`;
+ s+=`\nFor: ${fmtDate($('date').value)} · ${$('slot').value} · ${how}\nName: ${$('name').value.trim()}\nFlat/villa: ${$('flat').value.trim()}`;
+ if($('note').value.trim())s+=`\nNote: ${$('note').value.trim()}`;
+ return s;
+}
+function ready(){return lines().length&&$('name').value.trim()&&$('flat').value.trim()&&$('date').value&&$('date').value>=$('date').min}
+function link(){
+ const ok=ready();
+ $('send').setAttribute('aria-disabled',ok?'false':'true');
+ $('send').href=ok?`https://wa.me/${PHONE}?text=${encodeURIComponent(text())}`:'#';
+ $('hint').textContent=ok?'Opens WhatsApp to 99597 23800 with your order typed in. Nothing is sent until you press send there.':`Fill in your name, flat number and a date from ${fmtDate($('date').min)} onwards.`;
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-inc],[data-dec],[data-tab]');if(!b)return;
+ if(b.dataset.tab){e.preventDefault();tab=b.dataset.tab;draw();if(tab!=='all')$(tab)?.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:$('menu').offsetTop-80,behavior:'smooth'});return}
+ const id=b.dataset.inc||b.dataset.dec;cart[id]=Math.max(0,(cart[id]||0)+(b.dataset.inc?1:-1));if(!cart[id])delete cart[id];
+ const y=window.scrollY;draw();window.scrollTo(0,y);
+});
+$('review').onclick=()=>{$('sheet').classList.add('open');$('closeSheet').focus()};
+$('closeSheet').onclick=()=>$('sheet').classList.remove('open');
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').classList.remove('open')});
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',()=>{link();try{localStorage.setItem('sraksh-me',JSON.stringify({n:$('name').value,f:$('flat').value}))}catch(_){}});
+$('form').addEventListener('change',link);
+$('send').addEventListener('click',e=>{if(!ready()){e.preventDefault();link()}});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('copy').textContent='Copied. Paste it in WhatsApp.'}catch(_){$('copy').textContent='Could not copy on this device'}setTimeout(()=>$('copy').textContent='Copy order text',2500)};
+
+const d=new Date();d.setDate(d.getDate()+2);
+const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+$('date').min=iso(d);
+try{const me=JSON.parse(localStorage.getItem('sraksh-me')||'{}');if(me.n)$('name').value=me.n;if(me.f)$('flat').value=me.f}catch(_){}
+
+fetch('menu.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+ if(/^\d{10,13}$/.test(j.whatsapp||''))PHONE=j.whatsapp;
+ if(j.notice)document.querySelector('.fest b').textContent=j.notice;
+ const it=(j.items||[]).filter(x=>x&&x.name&&x.available!==false&&SECTIONS.some(s=>s.id===x.section));
+ if(it.length){MENU=it.map((x,i)=>({id:'m'+i,sec:x.section,name:String(x.name),price:x.price==null||x.price===''?null:+x.price,note:String(x.note||''),art:String(x.art||'cookie'),col:String(x.colour||'')}));draw()}
+}).catch(()=>{});
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
