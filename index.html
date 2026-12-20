@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Sraksh order page</title>
-<meta name="claude:search" content="An order page for a small home bakery called Sraksh, selling eggless muffins, healthy cookies, cakes and DIY painting kits. Visitors tap items to build an order, pick a date and send the order to the baker on WhatsApp with one button. Pink and maroon design with drawn cupcakes and cookies, like a neighbourhood bakery menu or shop catalogue.">
+<meta name="claude:search" content="An order page for a small home bakery called Sraksh, selling eggless muffins, healthy cookies, theme cakes and DIY painting kits, with a photo gallery of her real cakes and kits. Visitors tap items to build an order, pick a date and send the order to the baker on WhatsApp with one button. Pink and maroon design with drawn cupcakes and cookies, like a neighbourhood bakery menu or shop catalogue.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
 <style>
@@ -31,8 +31,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{background:#8A2D50;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
 .chips span.y{background:var(--gold);color:#4A1428}
-.hero svg{width:100%;height:auto;max-height:300px}
-@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:190px}}
+.collage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;height:340px;overflow:hidden}
+.collage img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:20px;display:block;border:3px solid #8A2D50}
+.collage .big{grid-row:1/3}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.collage{height:260px}}
 </style>
 <header class="hero">
 <div class="wrap">
@@ -42,13 +44,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 <p>Homemade cakes, cupcakes and muffins, healthy cookies, and DIY painting kits for kids. Tap what you’d like and send your order on WhatsApp in one go.</p>
 <div class="chips"><span class="y">Muffins &amp; cupcakes are eggless</span><span>Order 2 days ahead</span><span>Pick-up in our community</span></div>
 </div>
-<svg viewBox="0 0 420 300" role="img" aria-label="Drawing of a cake, a cupcake, a stack of cookies and a paint palette">
-<ellipse cx="210" cy="272" rx="200" ry="18" fill="#57172F"/>
-<g transform="translate(18 92)"><rect x="0" y="70" width="150" height="100" rx="14" fill="#F8D7E1"/><rect x="0" y="70" width="150" height="34" rx="14" fill="#6B3A2A"/><path d="M0 96 q12 22 24 0 q12 26 26 0 q12 20 24 0 q12 24 26 0 q12 18 24 0 q12 22 26 0 v-20 h-150z" fill="#6B3A2A"/><rect x="0" y="128" width="150" height="10" fill="#F4A3BD"/><rect x="70" y="30" width="10" height="40" rx="4" fill="#FFF7EF"/><path d="M75 8 q12 14 0 24 q-12 -10 0 -24z" fill="#F7C948"/><circle cx="30" cy="64" r="8" fill="#C92A62"/><circle cx="120" cy="64" r="8" fill="#C92A62"/></g>
-<g transform="translate(170 120)"><path d="M10 70 h84 l-12 70 h-60z" fill="#F4A3BD"/><path d="M28 70 l6 70 M46 70 l2 70 M64 70 l-2 70 M80 70 l-6 70" stroke="#E07C9E" stroke-width="4"/><path d="M2 72 q-6 -40 30 -46 q10 -30 40 -18 q36 -6 34 34 q10 18 -6 30z" fill="#FFF1D6"/><path d="M24 40 q20 -10 38 4" stroke="#F7C948" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="52" cy="2" r="11" fill="#C92A62"/><rect x="38" y="52" width="8" height="4" rx="2" fill="#4FC1C6"/><rect x="70" y="44" width="8" height="4" rx="2" fill="#F7C948"/><rect x="20" y="58" width="8" height="4" rx="2" fill="#C92A62"/></g>
-<g transform="translate(296 150)"><ellipse cx="54" cy="96" rx="54" ry="16" fill="#B87333"/><ellipse cx="54" cy="88" rx="54" ry="16" fill="#D49A5A"/><ellipse cx="54" cy="70" rx="50" ry="15" fill="#B87333"/><ellipse cx="54" cy="62" rx="50" ry="15" fill="#D49A5A"/><ellipse cx="54" cy="44" rx="46" ry="14" fill="#B87333"/><ellipse cx="54" cy="37" rx="46" ry="14" fill="#D49A5A"/><circle cx="38" cy="34" r="4" fill="#5A2E1A"/><circle cx="64" cy="40" r="4" fill="#5A2E1A"/><circle cx="54" cy="30" r="3" fill="#7BA05B"/><circle cx="30" cy="62" r="4" fill="#5A2E1A"/><circle cx="76" cy="60" r="4" fill="#5A2E1A"/></g>
-<g transform="translate(300 24)"><path d="M10 50 q-10 -40 40 -46 q56 -6 60 40 q2 26 -26 26 q-14 0 -14 14 q0 16 -24 14 q-40 -4 -36 -48z" fill="#FFF1D6"/><circle cx="34" cy="30" r="9" fill="#C92A62"/><circle cx="60" cy="20" r="9" fill="#4FC1C6"/><circle cx="86" cy="32" r="9" fill="#F7C948"/><circle cx="32" cy="58" r="9" fill="#3B4FD8"/><ellipse cx="66" cy="54" rx="7" ry="5" fill="#57172F"/></g>
-</svg>
+<div class="collage">
+<img src="images/cake-space.jpg" alt="Two-tier space adventure cake with an astronaut and rocket" class="big">
+<img src="images/kit-krishna.jpg" alt="Bal Krishna painting kit figure">
+<img src="images/cake-rainbow.jpg" alt="Rainbow rosette birthday cake">
+</div>
 </div>
 </header>
 
@@ -77,6 +77,8 @@ main{padding-block:20px 12px}
 .item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
 .item.on{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink) inset}
 .item svg{width:76px;height:76px;background:var(--blush);border-radius:18px;padding:6px}
+.item .ph{width:76px;height:76px;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--blush)}
+.item .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .item h3{font-size:20px;font-weight:600}
 .item .note{color:var(--soft);font-size:14px;margin:2px 0 8px;line-height:1.35}
 .buy{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -88,6 +90,30 @@ main{padding-block:20px 12px}
 .add{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--pink);color:#FFFDF9;font-weight:800;cursor:pointer}
 .sample{font-size:13px;color:var(--soft);margin:-6px 0 14px}
 </style>
+<style>
+.gal .wrap{padding-block:26px 6px}
+.gal h2{font-size:clamp(26px,4vw,36px);color:var(--pink);font-weight:600}
+.gal .sub{color:var(--soft);margin:4px 0 12px}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.shot{flex:none;width:min(70vw,280px);scroll-snap-align:start;padding:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:zoom-in;text-align:left}
+.shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.shot span{display:block;padding:10px 12px;font-weight:700;font-size:15px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:20px;font-weight:800;color:var(--pink);cursor:pointer}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(20,10,14,.93);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:76vh;border-radius:14px;object-fit:contain}
+.lb p{color:#FFF7EF;font-weight:700;margin:0;text-align:center}
+.lb .ctl{display:flex;gap:12px}
+.lb button{min-width:48px;min-height:48px;border-radius:999px;border:0;background:#FFF7EF;color:#6B1E3A;font-weight:800;font-size:17px;padding:0 18px;cursor:pointer}
+</style>
+<section class="gal" aria-labelledby="galTitle"><div class="wrap">
+<h2 id="galTitle">Made by Sraksh</h2>
+<p class="sub">Real cakes and painting kits from her kitchen. Tap a photo to see it big.</p>
+<div class="track" id="track"></div>
+<div class="galnav"><button type="button" id="gPrev" aria-label="Previous photos">‹</button><button type="button" id="gNext" aria-label="Next photos">›</button></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img id="lbImg" alt=""><p id="lbCap"></p><div class="ctl"><button type="button" id="lbPrev" aria-label="Previous photo">‹</button><button type="button" id="lbClose">Close</button><button type="button" id="lbNext" aria-label="Next photo">›</button></div></div>
 <nav class="tabs" aria-label="Menu sections"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap" id="menu"></main>
 
@@ -185,29 +211,10 @@ const SECTIONS=[
  {id:'muffins',name:'Muffins',sub:'Eggless, baked fresh. Price per muffin.'},
  {id:'cookies',name:'Healthy cookies',sub:'No maida. Ragi, seeds and dry fruits. Yummy and crunchy.'},
  {id:'cakes',name:'Cakes & cupcakes',sub:'Designer and customised cakes. Cupcakes are eggless, minimum 10.'},
- {id:'kits',name:'DIY painting kits',sub:'Paint-your-own figures with colours included. Great as return gifts. ₹90 or less.'},
+ {id:'kits',name:'DIY painting kits',sub:'Plaster figures kids paint themselves. Every kit has 6 colours and a brush. Great as return gifts. ₹90 or less.'},
  {id:'boxes',name:'Gift boxes & party',sub:'Ready-made boxes for festivals and birthdays.'}
 ];
-let MENU=[
- ['muffins','Vanilla muffin',30,'','muffin','#F2D28B'],
- ['muffins','Chocolate muffin',40,'','muffin','#6B3A2A'],
- ['muffins','Choco chips muffin',45,'','muffin','#D9A15B'],
- ['muffins','Tutti-frutti muffin',40,'','muffin','#F0C36B'],
- ['muffins','Dry fruits muffin',50,'','muffin','#C98B4E'],
- ['cookies','Healthy cookies, 250 g',450,'Brain and immunity booster','cookie','#C88A4A'],
- ['cookies','Healthy cookies, 500 g',850,'Brain and immunity booster','cookie','#C88A4A'],
- ['cookies','Healthy cookies, 1 kg',1500,'Best value','cookie','#C88A4A'],
- ['cakes','Designer / custom cake','','Tell us the flavour, size and design','cake','#F4A3BD'],
- ['cakes','Cupcakes (minimum 10)','','Eggless. Price depends on design','muffin','#F4A3BD'],
- ['cakes','Tub cakes','','Cake layers in a jar','jar','#8A4B33'],
- ['kits','Teddy & friends kit','','2 figures + 5 colours','kit','#F7C948'],
- ['kits','Bus & car kit','','2 figures + 5 colours','kit','#4FC1C6'],
- ['kits','Train & jeep kit','','2 figures + 5 colours','kit','#C92A62'],
- ['kits','Dinosaur kit','','4 figures + colours','kit','#7BA05B'],
- ['boxes','Christmas box','','6 muffins + 250 g healthy cookies, gift-packed','box','#C92A62'],
- ['boxes','Kids’ gift box','','1 painting kit + 2 cupcakes','box','#4FC1C6'],
- ['boxes','Birthday party package','','Cake + cupcakes + a painting kit for every child','cake','#F7C948']
-].map(([sec,name,price,note,art,col],i)=>({id:'i'+i,sec,name,price:price===''?null:+price,note,art,col}));
+let MENU=([{"section": "muffins", "name": "Vanilla muffin", "price": 30, "note": "", "art": "muffin", "colour": "#F2D28B", "available": true}, {"section": "muffins", "name": "Chocolate muffin", "price": 40, "note": "", "art": "muffin", "colour": "#6B3A2A", "available": true}, {"section": "muffins", "name": "Choco chips muffin", "price": 45, "note": "", "art": "muffin", "colour": "#D9A15B", "available": true}, {"section": "muffins", "name": "Tutti-frutti muffin", "price": 40, "note": "", "art": "muffin", "colour": "#F0C36B", "available": true}, {"section": "muffins", "name": "Dry fruits muffin", "price": 50, "note": "", "art": "muffin", "colour": "#C98B4E", "available": true}, {"section": "cookies", "name": "Healthy cookies, 250 g", "price": 450, "note": "Brain and immunity booster", "art": "cookie", "colour": "#C88A4A", "available": true}, {"section": "cookies", "name": "Healthy cookies, 500 g", "price": 850, "note": "Brain and immunity booster", "art": "cookie", "colour": "#C88A4A", "available": true}, {"section": "cookies", "name": "Healthy cookies, 1 kg", "price": 1500, "note": "Best value", "art": "cookie", "colour": "#C88A4A", "available": true}, {"section": "cakes", "name": "Designer / custom cake", "price": null, "note": "Tell us the flavour, size and design", "art": "cake", "colour": "#F4A3BD", "available": true, "img": "images/cake-space.jpg"}, {"section": "cakes", "name": "Cupcakes (minimum 10)", "price": null, "note": "Eggless. Price depends on design", "art": "muffin", "colour": "#F4A3BD", "available": true, "img": "images/cupcakes-box.jpg"}, {"section": "cakes", "name": "Tub cakes", "price": null, "note": "Cake layers in a jar", "art": "jar", "colour": "#8A4B33", "available": true}, {"section": "kits", "name": "Bal Krishna kit", "price": null, "note": "1 big figure. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-krishna.jpg"}, {"section": "kits", "name": "Ganesha on lotus kit", "price": null, "note": "1 big figure. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-ganesha.jpg"}, {"section": "kits", "name": "Animal friends kit", "price": null, "note": "Teddy, hippo, lion and butterfly. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-animals.jpg"}, {"section": "kits", "name": "Mermaid and friends kit", "price": null, "note": "Mermaid tail, lion, teddy and butterfly. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-animals-mermaid.jpg"}, {"section": "kits", "name": "Fairy and teddy kit", "price": null, "note": "2 figures. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-fairy.jpg"}, {"section": "kits", "name": "Cottage and teddy kit", "price": null, "note": "2 figures. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-house.jpg"}, {"section": "kits", "name": "Cars and trucks kit", "price": null, "note": "3 vehicles. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-vehicles.jpg"}, {"section": "kits", "name": "Vehicles and shell kit", "price": null, "note": "3 vehicles and a shell. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-vehicles-shell.jpg"}, {"section": "boxes", "name": "Christmas box", "price": null, "note": "6 muffins + 250 g healthy cookies, gift-packed", "art": "box", "colour": "#C92A62", "available": true}, {"section": "boxes", "name": "Kids’ gift box", "price": null, "note": "1 painting kit + 2 cupcakes", "art": "box", "colour": "#4FC1C6", "available": true}, {"section": "boxes", "name": "Birthday party package", "price": null, "note": "Cake + cupcakes + a painting kit for every child", "art": "cake", "colour": "#F7C948", "available": true, "img": "images/cake-rainbow.jpg"}]).map((x,i)=>({id:'i'+i,sec:x.section,name:x.name,price:x.price==null?null:+x.price,note:x.note||'',art:x.art,col:x.colour,img:x.img||''}));
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=c=>/^#[0-9a-f]{3,6}$/i.test(c)?c:'#C88A4A';
@@ -220,7 +227,11 @@ function art(k,c){c=col(c);const v='viewBox="0 0 64 64" aria-hidden="true"';
  return`<svg ${v}><rect x="10" y="26" width="44" height="30" rx="4" fill="${c}"/><rect x="7" y="18" width="50" height="11" rx="3" fill="${c}" opacity=".8"/><rect x="29" y="18" width="6" height="38" fill="#F7C948"/><path d="M32 18c-8-12-18-6-12-1 4 3 12 1 12 1zm0 0c8-12 18-6 12-1-4 3-12 1-12 1z" fill="#F7C948"/></svg>`;
 }
 
+const GALLERY=[{"src": "images/cake-space.jpg", "cap": "Space adventure cake, 2 tiers"}, {"src": "images/cake-mermaid.jpg", "cap": "Mermaid ocean cake, 2 tiers"}, {"src": "images/kit-krishna.jpg", "cap": "Bal Krishna painting kit"}, {"src": "images/cake-rainbow.jpg", "cap": "Rainbow rosette cake"}, {"src": "images/cake-superhero.jpg", "cap": "Superhero theme cake, 2 tiers"}, {"src": "images/kit-ganesha.jpg", "cap": "Ganesha on lotus painting kit"}, {"src": "images/cake-biryani.jpg", "cap": "Biryani-design cake"}, {"src": "images/cake-half-birthday.jpg", "cap": "Half-birthday cake"}, {"src": "images/kit-with-paints.jpg", "cap": "Every kit comes with colours and a brush"}, {"src": "images/cake-caramel.jpg", "cap": "Caramel crunch drip cake"}, {"src": "images/cake-basketball.jpg", "cap": "Basketball court cake"}, {"src": "images/kit-animals.jpg", "cap": "Animal friends kit"}, {"src": "images/cake-car.jpg", "cap": "Car cake"}, {"src": "images/cupcakes-box.jpg", "cap": "Cupcakes, box of 6"}, {"src": "images/kit-fairy.jpg", "cap": "Fairy and teddy kit"}, {"src": "images/cake-santa.jpg", "cap": "Santa face cake"}, {"src": "images/kit-animals-mermaid.jpg", "cap": "Mermaid tail and friends kit"}, {"src": "images/kit-house.jpg", "cap": "Cottage and teddy kit"}, {"src": "images/kit-vehicles.jpg", "cap": "Cars and trucks kit"}, {"src": "images/kit-vehicles-shell.jpg", "cap": "Vehicles and shell kit"}];
 const cart={};
+let lbi=0;
+function lbShow(i){lbi=(i+GALLERY.length)%GALLERY.length;const g=GALLERY[lbi];$('lbImg').src=g.src;$('lbImg').alt=g.cap;$('lbCap').textContent=g.cap}
+function lbOpen(src){const i=GALLERY.findIndex(g=>g.src===src);if(i<0){$('lbImg').src=src;$('lbImg').alt='';$('lbCap').textContent=''}else lbShow(i);$('lb').classList.add('open');$('lbClose').focus()}
 let tab='all';
 const $=id=>document.getElementById(id);
 const rupee=n=>'₹'+n.toLocaleString('en-IN');
@@ -234,7 +245,8 @@ function draw(){
  if(typeof showAgain==='function')showAgain();
 }
 function card(m){const q=cart[m.id]||0;
- return`<article class="item${q?' on':''}">${art(m.art,m.col)}<div><h3>${esc(m.name)}</h3>${m.note?`<p class="note">${esc(m.note)}</p>`:''}<div class="buy"><span class="price${m.price==null?' ask':''}">${m.price==null?'Price: ask':rupee(m.price)}</span>${q?`<span class="step"><button type="button" data-dec="${m.id}" aria-label="One less ${esc(m.name)}">−</button><output>${q}</output><button type="button" data-inc="${m.id}" aria-label="One more ${esc(m.name)}">+</button></span>`:`<button type="button" class="add" data-inc="${m.id}">Add</button>`}</div></div></article>`}
+ const pic=/^images\/[\w.-]+\.(jpe?g|png|webp)$/.test(m.img||'')?`<button type="button" class="ph" data-zoom="${esc(m.img)}" aria-label="See photo of ${esc(m.name)}"><img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy"></button>`:art(m.art,m.col);
+ return`<article class="item${q?' on':''}">${pic}<div><h3>${esc(m.name)}</h3>${m.note?`<p class="note">${esc(m.note)}</p>`:''}<div class="buy"><span class="price${m.price==null?' ask':''}">${m.price==null?'Price: ask':rupee(m.price)}</span>${q?`<span class="step"><button type="button" data-dec="${m.id}" aria-label="One less ${esc(m.name)}">−</button><output>${q}</output><button type="button" data-inc="${m.id}" aria-label="One more ${esc(m.name)}">+</button></span>`:`<button type="button" class="add" data-inc="${m.id}">Add</button>`}</div></div></article>`}
 
 function lines(){return MENU.filter(m=>cart[m.id]).map(m=>({m,q:cart[m.id]}))}
 function sum(){
@@ -270,6 +282,7 @@ function link(){
 }
 
 document.addEventListener('click',e=>{
+ const z=e.target.closest('[data-zoom]');if(z){lbOpen(z.dataset.zoom);return}
  const b=e.target.closest('[data-inc],[data-dec],[data-tab]');if(!b)return;
  if(b.dataset.tab){e.preventDefault();tab=b.dataset.tab;draw();if(tab!=='all')$(tab)?.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:$('menu').offsetTop-80,behavior:'smooth'});return}
  const id=b.dataset.inc||b.dataset.dec;cart[id]=Math.max(0,(cart[id]||0)+(b.dataset.inc?1:-1));if(!cart[id])delete cart[id];
@@ -300,8 +313,16 @@ try{const me=JSON.parse(localStorage.getItem('sraksh-me')||'{}');if(me.n)$('name
 fetch('menu.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
  if(j.notice)document.querySelector('.fest b').textContent=j.notice;
  const it=(j.items||[]).filter(x=>x&&x.name&&x.available!==false&&SECTIONS.some(s=>s.id===x.section));
- if(it.length){MENU=it.map((x,i)=>({id:'m'+i,sec:x.section,name:String(x.name),price:x.price==null||x.price===''?null:+x.price,note:String(x.note||''),art:String(x.art||'cookie'),col:String(x.colour||'')}));draw()}
+ if(it.length){MENU=it.map((x,i)=>({id:'m'+i,sec:x.section,name:String(x.name),price:x.price==null||x.price===''?null:+x.price,note:String(x.note||''),art:String(x.art||'cookie'),col:String(x.colour||''),img:String(x.img||'')}));draw()}
 }).catch(()=>{});
+$('track').innerHTML=GALLERY.map(g=>`<button type="button" class="shot" data-zoom="${esc(g.src)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" loading="lazy"><span>${esc(g.cap)}</span></button>`).join('');
+const step=d=>$('track').scrollBy({left:d*($('track').clientWidth*0.8),behavior:'smooth'});
+$('gPrev').onclick=()=>step(-1);$('gNext').onclick=()=>step(1);
+$('track').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('lbPrev').onclick=()=>lbShow(lbi-1);$('lbNext').onclick=()=>lbShow(lbi+1);
+$('lbClose').onclick=()=>$('lb').classList.remove('open');
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('open'))return;if(e.key==='Escape')$('lb').classList.remove('open');if(e.key==='ArrowRight')lbShow(lbi+1);if(e.key==='ArrowLeft')lbShow(lbi-1)});
 draw();
 }
 </script>

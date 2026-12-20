@@ -80,7 +80,8 @@
    "note": "Tell us the flavour, size and design",
    "art": "cake",
    "colour": "#F4A3BD",
-   "available": true
+   "available": true,
+   "img": "images/cake-space.jpg"
   },
   {
    "section": "cakes",
@@ -89,7 +90,8 @@
    "note": "Eggless. Price depends on design",
    "art": "muffin",
    "colour": "#F4A3BD",
-   "available": true
+   "available": true,
+   "img": "images/cupcakes-box.jpg"
   },
   {
    "section": "cakes",
@@ -102,39 +104,83 @@
   },
   {
    "section": "kits",
-   "name": "Teddy & friends kit",
+   "name": "Bal Krishna kit",
    "price": null,
-   "note": "2 figures + 5 colours",
+   "note": "1 big figure. 6 colours and a brush included",
    "art": "kit",
    "colour": "#F7C948",
-   "available": true
+   "available": true,
+   "img": "images/kit-krishna.jpg"
   },
   {
    "section": "kits",
-   "name": "Bus & car kit",
+   "name": "Ganesha on lotus kit",
    "price": null,
-   "note": "2 figures + 5 colours",
+   "note": "1 big figure. 6 colours and a brush included",
    "art": "kit",
-   "colour": "#4FC1C6",
-   "available": true
+   "colour": "#F7C948",
+   "available": true,
+   "img": "images/kit-ganesha.jpg"
   },
   {
    "section": "kits",
-   "name": "Train & jeep kit",
+   "name": "Animal friends kit",
    "price": null,
-   "note": "2 figures + 5 colours",
+   "note": "Teddy, hippo, lion and butterfly. 6 colours and a brush included",
    "art": "kit",
-   "colour": "#C92A62",
-   "available": true
+   "colour": "#F7C948",
+   "available": true,
+   "img": "images/kit-animals.jpg"
   },
   {
    "section": "kits",
-   "name": "Dinosaur kit",
+   "name": "Mermaid and friends kit",
    "price": null,
-   "note": "4 figures + colours",
+   "note": "Mermaid tail, lion, teddy and butterfly. 6 colours and a brush included",
    "art": "kit",
-   "colour": "#7BA05B",
-   "available": true
+   "colour": "#F7C948",
+   "available": true,
+   "img": "images/kit-animals-mermaid.jpg"
+  },
+  {
+   "section": "kits",
+   "name": "Fairy and teddy kit",
+   "price": null,
+   "note": "2 figures. 6 colours and a brush included",
+   "art": "kit",
+   "colour": "#F7C948",
+   "available": true,
+   "img": "images/kit-fairy.jpg"
+  },
+  {
+   "section": "kits",
+   "name": "Cottage and teddy kit",
+   "price": null,
+   "note": "2 figures. 6 colours and a brush included",
+   "art": "kit",
+   "colour": "#F7C948",
+   "available": true,
+   "img": "images/kit-house.jpg"
+  },
+  {
+   "section": "kits",
+   "name": "Cars and trucks kit",
+   "price": null,
+   "note": "3 vehicles. 6 colours and a brush included",
+   "art": "kit",
+   "colour": "#F7C948",
+   "available": true,
+   "img": "images/kit-vehicles.jpg"
+  },
+  {
+   "section": "kits",
+   "name": "Vehicles and shell kit",
+   "price": null,
+   "note": "3 vehicles and a shell. 6 colours and a brush included",
+   "art": "kit",
+   "colour": "#F7C948",
+   "available": true,
+   "img": "images/kit-vehicles-shell.jpg"
   },
   {
    "section": "boxes",
@@ -161,7 +207,8 @@
    "note": "Cake + cupcakes + a painting kit for every child",
    "art": "cake",
    "colour": "#F7C948",
-   "available": true
+   "available": true,
+   "img": "images/cake-rainbow.jpg"
   }
  ]
 }
