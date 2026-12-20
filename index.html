@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Sraksh order page</title>
 <meta name="claude:search" content="An order page for a small home bakery called Sraksh, selling eggless muffins, healthy cookies, cakes and DIY painting kits. Visitors tap items to build an order, pick a date and send the order to the baker on WhatsApp with one button. Pink and maroon design with drawn cupcakes and cookies, like a neighbourhood bakery menu or shop catalogue.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +40,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <h1>Sraksh</h1>
 <div class="tag">Enhancing your occasions</div>
 <p>Homemade cakes, cupcakes and muffins, healthy cookies, and DIY painting kits for kids. Tap what you’d like and send your order on WhatsApp in one go.</p>
-<div class="chips"><span class="y">Muffins &amp; cupcakes are eggless</span><span>Order 2 days ahead</span><span>Flat B711</span></div>
+<div class="chips"><span class="y">Muffins &amp; cupcakes are eggless</span><span>Order 2 days ahead</span><span>Pick-up in our community</span></div>
 </div>
 <svg viewBox="0 0 420 300" role="img" aria-label="Drawing of a cake, a cupcake, a stack of cookies and a paint palette">
 <ellipse cx="210" cy="272" rx="200" ry="18" fill="#57172F"/>
@@ -56,7 +57,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fest .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:14px}
 .fest b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600}
 .fest a{color:#4A1428;font-weight:800}
+.again{background:var(--blush)}
+.again .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px;font-weight:700}
+.again button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--maroon);color:#FFF7EF;font-weight:800;cursor:pointer}
 </style>
+<div class="again" id="again" hidden><div class="wrap"><span>Welcome back! Want the same as last time?</span><button type="button" id="againBtn">Repeat my last order</button></div></div>
 <div class="fest"><div class="wrap"><b>Christmas gift boxes are here. Order by 23 Dec.</b><a href="#boxes" data-tab="boxes">See the boxes ›</a></div></div>
 
 <style>
@@ -110,10 +115,11 @@ footer small{display:block;width:100%;color:#C9AAB5}
 </ol>
 </div></section>
 <footer><div class="wrap">
-<span>WhatsApp: <a href="https://wa.me/919959723800">99597 23800</a></span>
-<span>Pick-up: Flat B711</span>
+<span><a id="ask" href="#" target="_blank" rel="noopener">Ask a question on WhatsApp</a></span>
+<span><a id="share" href="#" target="_blank" rel="noopener">Share Sraksh with a neighbour</a></span>
 <span>All muffins and cupcakes are eggless</span>
-<small>Menu and prices taken from the Sraksh posters, December 2026. Gift box and party prices are confirmed on WhatsApp.</small>
+<small>Your privacy: this page saves nothing on any server. Your name and flat number are remembered only on your own phone, to fill the form next time. Pick-up details are shared in the WhatsApp chat.</small>
+<small>Menu and prices from the Sraksh posters, December 2026. Gift box and party prices are confirmed on WhatsApp.</small>
 </div></footer>
 
 <style>
@@ -161,18 +167,18 @@ legend{font-weight:700;font-size:14px;padding:0;margin-bottom:4px}
 <label>Flat / villa no.<input id="flat" required></label>
 <label>Date needed<input type="date" id="date" required></label>
 <label>Time<select id="slot"><option>Morning</option><option>Afternoon</option><option selected>Evening</option></select></label>
-<fieldset><legend>How do you want it?</legend><div class="opts"><label><input type="radio" name="how" id="pick" value="Pick-up from B711" checked> Pick-up</label><label><input type="radio" name="how" id="drop" value="Deliver to my home"> Deliver</label></div></fieldset>
+<fieldset><legend>How do you want it?</legend><div class="opts"><label><input type="radio" name="how" id="pick" value="Pick-up" checked> Pick-up</label><label><input type="radio" name="how" id="drop" value="Deliver to my home"> Deliver</label></div></fieldset>
 <label class="full">Note (message on cake, design, allergies)<textarea id="note"></textarea></label>
 <a class="send" id="send" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
 <button type="button" class="copy" id="copy">Copy order text</button>
-<p class="hint" id="hint">Opens WhatsApp to 99597 23800 with your order typed in. Nothing is sent until you press send there.</p>
+<p class="hint" id="hint">Opens WhatsApp with your order typed in. Nothing is sent until you press send there.</p>
 </form>
 </div>
 </div>
 
 <script>
 {
-let PHONE='919959723800';
+const PHONE=['91','99597','23800'].join('');
 // The menu lives in menu.json next to this page: edit it on GitHub to change items, prices or the notice.
 // The list below is only a fallback if menu.json can't load.
 const SECTIONS=[
@@ -225,6 +231,7 @@ function draw(){
   const items=MENU.filter(m=>m.sec===s.id);
   return`<section class="cat" id="${s.id}"><h2>${esc(s.name)}</h2><p class="sub">${esc(s.sub)}</p>${s.id==='boxes'?'<p class="sample">New ideas. Prices are confirmed on WhatsApp.</p>':''}<div class="grid">${items.map(card).join('')}</div></section>`}).join('');
  sum();
+ if(typeof showAgain==='function')showAgain();
 }
 function card(m){const q=cart[m.id]||0;
  return`<article class="item${q?' on':''}">${art(m.art,m.col)}<div><h3>${esc(m.name)}</h3>${m.note?`<p class="note">${esc(m.note)}</p>`:''}<div class="buy"><span class="price${m.price==null?' ask':''}">${m.price==null?'Price: ask':rupee(m.price)}</span>${q?`<span class="step"><button type="button" data-dec="${m.id}" aria-label="One less ${esc(m.name)}">−</button><output>${q}</output><button type="button" data-inc="${m.id}" aria-label="One more ${esc(m.name)}">+</button></span>`:`<button type="button" class="add" data-inc="${m.id}">Add</button>`}</div></div></article>`}
@@ -240,15 +247,18 @@ function sum(){
  link();
 }
 function fmtDate(v){if(!v)return'';const[y,mo,d]=v.split('-').map(Number);return new Date(y,mo-1,d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}
+let ORDER_NO='';
+function orderNo(){if(!ORDER_NO){const d=new Date();ORDER_NO='SR-'+String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+'-'+Math.floor(100+Math.random()*900)}return ORDER_NO}
 function text(){
  const L=lines(),priced=L.filter(x=>x.m.price!=null),ask=L.filter(x=>x.m.price==null),t=priced.reduce((a,x)=>a+x.m.price*x.q,0);
  const how=document.querySelector('input[name=how]:checked')?.value||'';
- let s='Hi Sraksh, I would like to order:\n';
- priced.forEach(x=>s+=`• ${x.m.name} × ${x.q} = ${rupee(x.m.price*x.q)}\n`);
- if(ask.length){s+='\nPlease tell me the price for:\n';ask.forEach(x=>s+=`• ${x.m.name} × ${x.q}\n`)}
- if(priced.length)s+=`\nTotal so far: ${rupee(t)}\n`;
- s+=`\nFor: ${fmtDate($('date').value)} · ${$('slot').value} · ${how}\nName: ${$('name').value.trim()}\nFlat/villa: ${$('flat').value.trim()}`;
- if($('note').value.trim())s+=`\nNote: ${$('note').value.trim()}`;
+ const note=$('note').value.trim();
+ let s=`*New order for Sraksh* 🧁\nOrder no: *${orderNo()}*\n`;
+ if(priced.length){s+='\n*Items*\n';priced.forEach(x=>s+=`- ${x.m.name} × ${x.q} = ${rupee(x.m.price*x.q)}\n`)}
+ if(ask.length){s+='\n*Please tell me the price*\n';ask.forEach(x=>s+=`- ${x.m.name} × ${x.q}\n`)}
+ if(priced.length)s+=`\n*Total so far: ${rupee(t)}*\n`;
+ s+=`\n*When:* ${fmtDate($('date').value)} · ${$('slot').value}\n*How:* ${how}\n*Name:* ${$('name').value.trim()}\n*Flat/villa:* ${$('flat').value.trim()}`;
+ if(note)s+=`\n\n> ${note.replace(/\n+/g,' ')}`;
  return s;
 }
 function ready(){return lines().length&&$('name').value.trim()&&$('flat').value.trim()&&$('date').value&&$('date').value>=$('date').min}
@@ -256,7 +266,7 @@ function link(){
  const ok=ready();
  $('send').setAttribute('aria-disabled',ok?'false':'true');
  $('send').href=ok?`https://wa.me/${PHONE}?text=${encodeURIComponent(text())}`:'#';
- $('hint').textContent=ok?'Opens WhatsApp to 99597 23800 with your order typed in. Nothing is sent until you press send there.':`Fill in your name, flat number and a date from ${fmtDate($('date').min)} onwards.`;
+ $('hint').textContent=ok?`Order no. ${orderNo()}. WhatsApp opens with your order typed in. Nothing is sent until you press send there.`:`Fill in your name, flat number and a date from ${fmtDate($('date').min)} onwards.`;
 }
 
 document.addEventListener('click',e=>{
@@ -272,7 +282,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sheet').classList
 $('form').addEventListener('submit',e=>e.preventDefault());
 $('form').addEventListener('input',()=>{link();try{localStorage.setItem('sraksh-me',JSON.stringify({n:$('name').value,f:$('flat').value}))}catch(_){}});
 $('form').addEventListener('change',link);
-$('send').addEventListener('click',e=>{if(!ready()){e.preventDefault();link()}});
+$('send').addEventListener('click',e=>{if(!ready()){e.preventDefault();link();return}
+ try{localStorage.setItem('sraksh-last',JSON.stringify(lines().map(x=>[x.m.name,x.q])))}catch(_){}
+ setTimeout(()=>{ORDER_NO='';link()},1500)});
+$('ask').href=`https://wa.me/${PHONE}?text=${encodeURIComponent('Hi Sraksh, I have a question about ')}`;
+$('share').href=`https://wa.me/?text=${encodeURIComponent('Sraksh homemade bakes, healthy cookies and DIY painting kits. See the menu and order on WhatsApp: https://legaleagles.github.io/Sraksh/')}`;
+function lastOrder(){try{const l=JSON.parse(localStorage.getItem('sraksh-last')||'[]');return Array.isArray(l)?l:[]}catch(_){return[]}}
+function showAgain(){const l=lastOrder().filter(([n])=>MENU.some(m=>m.name===n));$('again').hidden=!l.length||Object.keys(cart).length>0}
+$('againBtn').onclick=()=>{lastOrder().forEach(([n,q])=>{const m=MENU.find(m=>m.name===n);if(m&&q>0)cart[m.id]=Math.min(99,q|0)});draw();$('again').hidden=true;$('sheet').classList.add('open')};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('copy').textContent='Copied. Paste it in WhatsApp.'}catch(_){$('copy').textContent='Could not copy on this device'}setTimeout(()=>$('copy').textContent='Copy order text',2500)};
 
 const d=new Date();d.setDate(d.getDate()+2);
@@ -281,7 +298,6 @@ $('date').min=iso(d);
 try{const me=JSON.parse(localStorage.getItem('sraksh-me')||'{}');if(me.n)$('name').value=me.n;if(me.f)$('flat').value=me.f}catch(_){}
 
 fetch('menu.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
- if(/^\d{10,13}$/.test(j.whatsapp||''))PHONE=j.whatsapp;
  if(j.notice)document.querySelector('.fest b').textContent=j.notice;
  const it=(j.items||[]).filter(x=>x&&x.name&&x.available!==false&&SECTIONS.some(s=>s.id===x.section));
  if(it.length){MENU=it.map((x,i)=>({id:'m'+i,sec:x.section,name:String(x.name),price:x.price==null||x.price===''?null:+x.price,note:String(x.note||''),art:String(x.art||'cookie'),col:String(x.colour||'')}));draw()}

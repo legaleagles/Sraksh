@@ -1,12 +1,13 @@
 # Sraksh
 
-Order page for Sraksh: eggless muffins, healthy cookies, cakes and DIY painting kits, made at home in Flat B711.
+Order page for Sraksh: eggless muffins, healthy cookies, cakes and DIY painting kits, made at home in our community.
 
 Customers tap items, pick a date at least 2 days ahead, and press **Send on WhatsApp**. WhatsApp opens with the whole order already typed. Nothing is stored on the site.
 
 ## Files
 - `index.html` is the page. Plain HTML, CSS and JS, with no build step.
-- `menu.json` holds the menu, prices, WhatsApp number and the yellow notice strip. The page reads it each time it loads.
+- `menu.json` holds the menu, prices and the yellow notice strip.
+- `robots.txt` asks search engines not to list the site. The page reads it each time it loads.
 
 ## Changing the menu or prices
 1. Open `menu.json` on GitHub (in the website or the GitHub mobile app) and tap the pencil to edit.
@@ -17,6 +18,12 @@ Customers tap items, pick a date at least 2 days ahead, and press **Send on What
    - `section`: one of `muffins`, `cookies`, `cakes`, `kits`, `boxes`.
    - `art`: the drawing to show: `muffin`, `cookie`, `cake`, `jar`, `kit` or `box`. `colour` is its colour.
 3. Commit to `main`. GitHub Pages updates the site in about a minute.
+
+## Privacy
+- Her phone number isn't shown as text anywhere on the page. It's only used inside the WhatsApp button (set in `index.html` as `PHONE`). Anyone who taps the button can still see the number in WhatsApp. Once her WhatsApp username is active, chats started by new people can show the username instead.
+- Her flat number is not on the site. Pick-up details are shared in the WhatsApp chat.
+- The page and `robots.txt` ask search engines not to index it, so the site is meant to be shared by link and QR code within the community.
+- The site stores nothing on a server. A customer's name, flat number and last order are kept only in their own phone's browser.
 
 ## Turning on GitHub Pages
 Settings → Pages → Source: `main` branch, `/ (root)` → Save.
