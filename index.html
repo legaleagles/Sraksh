@@ -55,6 +55,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .like{width:100%;margin-top:12px;min-height:50px;border:0;border-radius:10px;background:var(--gold);color:#4A1428;font-weight:800;font-size:17px;cursor:pointer}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:22px 36px;gap:14px}.hero .oven{grid-area:auto}.hero p{display:none}.hero .tag{margin-bottom:0}.chips{margin-top:18px}}
 </style>
+<div class="own" id="own" hidden></div>
 <header class="hero"><div class="wrap">
 <div><h1>Sraksh</h1><div class="tag">Enhancing your occasions</div>
 <p>Homemade cakes, cupcakes and muffins, healthy cookies, and DIY painting kits for kids. Tap what you’d like and send your order on WhatsApp in one go.</p></div>
@@ -220,6 +221,7 @@ footer small{display:block;width:100%;color:#C9AAB5}
 <span>All muffins and cupcakes are eggless</span>
 <small>Your privacy: this page saves nothing on any server. Your name and flat number are remembered only on your own phone, to fill the form next time. Pick-up details are shared in the WhatsApp chat.</small>
 <small>Menu and prices from the Sraksh posters, December 2026. Gift box and party prices are confirmed on WhatsApp.</small>
+<button type="button" class="klink" id="toK">For Sraksh: open the kitchen</button>
 </div></footer>
 
 <style>
@@ -255,6 +257,53 @@ legend{font-weight:700;font-size:14px;padding:0;margin-bottom:4px}
 @media(max-width:420px){form{grid-template-columns:1fr}}
 </style>
 <button type="button" id="gift" aria-label="Open the box again" hidden><svg viewBox="0 0 200 126" aria-hidden="true"><g fill="#F7C948" stroke="#C48F12" stroke-width="3" stroke-linejoin="round"><path d="M100 60Q30-10 12 36Q4 74 100 66Z"/><path d="M100 60Q170-10 188 36Q196 74 100 66Z"/><path d="M96 66L58 122L84 116L100 72L116 116L142 122L104 66Z"/><rect x="84" y="44" width="32" height="36" rx="9"/></g></svg><span><b>Packed with love</b>Thank you from Sraksh. Tap to open.</span></button>
+<style>
+#kitchen{display:none}
+body.adm>*{display:none!important}body.adm>#kitchen{display:block!important}body.adm>#kdlg[open],body.adm>#toast{display:block!important}
+.own{background:#12636B;color:#fff;text-align:center;padding:10px 18px;font-weight:700}.own a{color:#fff}
+.khead{background:#6B1E3A;color:#FFF7EF;padding:12px 0 22px}.khead h1{font-size:46px;color:#FF8FB4;margin:8px 0 6px}.khead p{margin:0}
+.klink{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:700;cursor:pointer;text-align:left}
+#kitchen section{max-width:720px;padding-top:28px}#kitchen h2,#kdlg h2{font-size:28px;font-weight:600;color:var(--pink)}#kitchen h3,#kdlg h3{font-size:20px;font-weight:600;margin:22px 0 4px}
+.khint{color:var(--soft);font-size:15px;margin:4px 0 10px}
+.kr{display:grid;grid-template-columns:64px minmax(0,1fr) auto 92px;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.kr.off .th,.kr.off .nm{opacity:.5}
+.th{width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--blush);display:grid;place-items:center}.th img{width:100%;height:100%;object-fit:cover;display:block}.th svg{width:82%}
+.kr .th{grid-row:1/3}.kr .nm,.kr .cap{grid-column:2/5}
+.nm{display:flex;justify-content:space-between;gap:10px;border:0;background:none;padding:4px 0;min-height:40px;align-items:center;text-align:left;font-weight:800;font-size:17px;line-height:1.2;cursor:pointer}.nm u{flex:none;font-weight:600;font-size:15px}
+.gas{grid-column:2/4;justify-self:start;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;min-height:44px;font-weight:800;cursor:pointer;color:var(--soft)}
+.gas i{width:36px;height:36px;margin:3px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#B9A5AD,#77606A 62%);box-shadow:0 2px 4px #0006,0 0 0 3px #E9EDEF,0 0 0 4px #98A1A6;transition:rotate .3s cubic-bezier(.3,1.5,.6,1)}
+.gas i::after{content:"";display:block;width:4px;height:13px;margin:3px auto 0;border-radius:2px;background:#fff}
+.gas[aria-pressed=true]{color:var(--pink)}.gas[aria-pressed=true] i{rotate:90deg;background:radial-gradient(circle at 38% 30%,#FF7FA8,#C92A62 62%)}
+.rs{display:block;position:relative}.rs span{position:absolute;left:11px;top:50%;translate:0 -50%}.rs input{width:100%;padding-left:26px}
+.rm{border:0;background:none;min-height:44px;text-decoration:underline;font-weight:700;cursor:pointer}
+.kbtn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 20px;border-radius:10px;border:2px solid var(--pink);background:none;color:var(--pink);font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;text-align:center}
+.kbtn.solid{background:#C92A62;border-color:#C92A62;color:#fff}.krow{display:flex;flex-wrap:wrap;gap:10px}
+.kbar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 18px 14px;background:var(--bg);box-shadow:0 -6px 18px #0003}.kbar .kbtn{width:100%;max-width:684px}
+#kNotice{width:100%}
+#kdlg{border:0;padding:0;width:min(100vw,560px);max-width:none;max-height:92dvh;margin:auto auto 0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow:auto}#kdlg::backdrop{background:#1f1218aa}
+@media(min-width:760px){#kdlg{margin:auto;border-radius:24px}}
+#kdlgB{padding:20px 18px 26px;display:grid;gap:12px}#kdlgB>.close{position:absolute;right:14px;top:14px}#kdlgB p{margin:0}#kdlgB h2{padding-right:50px}#kdlgB h3{margin:12px 0 0}
+#kf .full{grid-column:1/-1}.kph{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}.kph .th{width:110px;height:110px}.kph .kbtn{font-size:16px}
+.arts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.arts label,.tints label,.ksec label{position:relative;display:block}.arts input,.tints input,.ksec input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}
+.arts span{display:grid;justify-items:center;gap:3px;padding:6px 2px;border-radius:12px;font-size:13px;text-align:center;line-height:1.1}.arts svg{width:90%;max-width:52px}.arts input:checked+span{background:#F7C948;color:#4A1428}
+.tints{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.tints span{display:block;width:38px;height:38px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}.tints input:checked+span{box-shadow:0 0 0 3px var(--pink)}
+.arts input:focus-visible+span,.tints input:focus-visible+span,.ksec input:focus-visible+span{outline:3px solid #2450C8}
+.ksec{display:flex;flex-wrap:wrap;gap:8px}.ksec span{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--blush);font-weight:700;font-size:15px}.ksec input:checked+span{background:#6B1E3A;color:#fff}
+#kPoster{width:100%;border-radius:12px;display:block}.kerr{color:var(--pink);font-weight:800}
+#toast{position:fixed;inset:16px auto auto 50%;translate:-50%;margin:0;border:0;background:#2B1119;color:#fff;border-radius:10px;padding:12px 18px;width:max-content;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+</style>
+<div id="kitchen">
+<header class="khead"><div class="wrap"><button type="button" class="klink" id="toShop">See my shop</button><h1>Kitchen</h1><p>Set up your items here. It saves on this phone as you go, with no password.</p></div></header>
+<div class="wrap" style="padding-bottom:40px">
+<section><h2>Your items</h2><p class="khint">Turn the knob on to show an item, off to hide it. Leave the price empty and customers see “Price: ask”. Tap a name for its photo, note and section.</p><div id="kList"></div><button type="button" class="kbtn" id="kAdd" style="margin-top:16px;width:100%">Add an item</button></section>
+<section><h2>Yellow strip</h2><p class="khint">One line of news at the top, like the next festival offer. Leave it empty to hide the strip.</p><input id="kNotice" maxlength="90" aria-label="Yellow strip message"></section>
+<section><h2>Your photos</h2><p class="khint">These show in “Made by Sraksh”. Knob on means the photo is also in the oven at the top. Cover children’s names before you add a photo.</p><label class="kbtn">Add a photo<input type="file" id="kPhoto" accept="image/*" hidden></label><div id="kPics"></div></section>
+<section><h2>Keep it on the website</h2><p class="khint">Your changes reach people through the link you send. To put them on the main website for everyone, with your new photos, send this file to Durga.</p><div class="krow"><button type="button" class="kbtn" id="kFileOut">Send menu file</button><label class="kbtn">Open a menu file<input type="file" id="kFileIn" accept=".json,application/json" hidden></label></div><button type="button" class="klink" id="kReset">Go back to the website’s menu</button></section>
+</div>
+<div class="kbar"><button type="button" class="kbtn solid" id="kSend" style="margin:auto">Send your menu</button></div>
+</div>
+<dialog id="kdlg"><div id="kdlgB"></div></dialog>
+<div id="toast" role="status" popover="manual"></div>
 <div class="bar" id="bar"><div class="wrap"><b id="barTxt"></b><button type="button" id="review">Review order</button></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
 <div class="panel">
@@ -281,7 +330,6 @@ legend{font-weight:700;font-size:14px;padding:0;margin-bottom:4px}
 {
 const PHONE=['91','99597','23800'].join('');
 // The menu lives in menu.json next to this page: edit it on GitHub to change items, prices or the notice.
-// The list below is only a fallback if menu.json can't load.
 const SECTIONS=[
  {id:'muffins',name:'Muffins',sub:'Eggless, baked fresh. Price per muffin.'},
  {id:'cookies',name:'Healthy cookies',sub:'No maida. Ragi, seeds and dry fruits. Yummy and crunchy.'},
@@ -289,9 +337,12 @@ const SECTIONS=[
  {id:'kits',name:'DIY painting kits',sub:'Plaster figures kids paint themselves. Every kit has 6 colours and a brush. Great as return gifts. ₹90 or less.'},
  {id:'boxes',name:'Gift boxes & party',sub:'Ready-made boxes for festivals and birthdays.'}
 ];
-let MENU=([{"section": "muffins", "name": "Vanilla muffin", "price": 30, "note": "", "art": "muffin", "colour": "#F2D28B", "available": true}, {"section": "muffins", "name": "Chocolate muffin", "price": 40, "note": "", "art": "muffin", "colour": "#6B3A2A", "available": true}, {"section": "muffins", "name": "Choco chips muffin", "price": 45, "note": "", "art": "muffin", "colour": "#D9A15B", "available": true}, {"section": "muffins", "name": "Tutti-frutti muffin", "price": 40, "note": "", "art": "muffin", "colour": "#F0C36B", "available": true}, {"section": "muffins", "name": "Dry fruits muffin", "price": 50, "note": "", "art": "muffin", "colour": "#C98B4E", "available": true}, {"section": "cookies", "name": "Healthy cookies, 250 g", "price": 450, "note": "Brain and immunity booster", "art": "cookie", "colour": "#C88A4A", "available": true}, {"section": "cookies", "name": "Healthy cookies, 500 g", "price": 850, "note": "Brain and immunity booster", "art": "cookie", "colour": "#C88A4A", "available": true}, {"section": "cookies", "name": "Healthy cookies, 1 kg", "price": 1500, "note": "Best value", "art": "cookie", "colour": "#C88A4A", "available": true}, {"section": "cakes", "name": "Designer / custom cake", "price": null, "note": "Tell us the flavour, size and design", "art": "cake", "colour": "#F4A3BD", "available": true, "img": "images/cake-space.jpg"}, {"section": "cakes", "name": "Cupcakes (minimum 10)", "price": null, "note": "Eggless. Price depends on design", "art": "muffin", "colour": "#F4A3BD", "available": true, "img": "images/cupcakes-box.jpg"}, {"section": "cakes", "name": "Tub cakes", "price": null, "note": "Cake layers in a jar", "art": "jar", "colour": "#8A4B33", "available": true}, {"section": "kits", "name": "Bal Krishna kit", "price": null, "note": "1 big figure. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-krishna.jpg"}, {"section": "kits", "name": "Ganesha on lotus kit", "price": null, "note": "1 big figure. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-ganesha.jpg"}, {"section": "kits", "name": "Animal friends kit", "price": null, "note": "Teddy, hippo, lion and butterfly. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-animals.jpg"}, {"section": "kits", "name": "Mermaid and friends kit", "price": null, "note": "Mermaid tail, lion, teddy and butterfly. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-animals-mermaid.jpg"}, {"section": "kits", "name": "Fairy and teddy kit", "price": null, "note": "2 figures. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-fairy.jpg"}, {"section": "kits", "name": "Cottage and teddy kit", "price": null, "note": "2 figures. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-house.jpg"}, {"section": "kits", "name": "Cars and trucks kit", "price": null, "note": "3 vehicles. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-vehicles.jpg"}, {"section": "kits", "name": "Vehicles and shell kit", "price": null, "note": "3 vehicles and a shell. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-vehicles-shell.jpg"}, {"section": "boxes", "name": "Christmas box", "price": null, "note": "6 muffins + 250 g healthy cookies, gift-packed", "art": "box", "colour": "#C92A62", "available": true}, {"section": "boxes", "name": "Kids’ gift box", "price": null, "note": "1 painting kit + 2 cupcakes", "art": "box", "colour": "#4FC1C6", "available": true}, {"section": "boxes", "name": "Birthday party package", "price": null, "note": "Cake + cupcakes + a painting kit for every child", "art": "cake", "colour": "#F7C948", "available": true, "img": "images/cake-rainbow.jpg"}]).map((x,i)=>({id:'i'+i,sec:x.section,name:x.name,price:x.price==null?null:+x.price,note:x.note||'',art:x.art,col:x.colour,img:x.img||''}));
+// Starting menu. Links she sends store only what differs from this list, so never edit it: change menu.json instead.
+const BASE=[{"section": "muffins", "name": "Vanilla muffin", "price": 30, "note": "", "art": "muffin", "colour": "#F2D28B", "available": true}, {"section": "muffins", "name": "Chocolate muffin", "price": 40, "note": "", "art": "muffin", "colour": "#6B3A2A", "available": true}, {"section": "muffins", "name": "Choco chips muffin", "price": 45, "note": "", "art": "muffin", "colour": "#D9A15B", "available": true}, {"section": "muffins", "name": "Tutti-frutti muffin", "price": 40, "note": "", "art": "muffin", "colour": "#F0C36B", "available": true}, {"section": "muffins", "name": "Dry fruits muffin", "price": 50, "note": "", "art": "muffin", "colour": "#C98B4E", "available": true}, {"section": "cookies", "name": "Healthy cookies, 250 g", "price": 450, "note": "Brain and immunity booster", "art": "cookie", "colour": "#C88A4A", "available": true}, {"section": "cookies", "name": "Healthy cookies, 500 g", "price": 850, "note": "Brain and immunity booster", "art": "cookie", "colour": "#C88A4A", "available": true}, {"section": "cookies", "name": "Healthy cookies, 1 kg", "price": 1500, "note": "Best value", "art": "cookie", "colour": "#C88A4A", "available": true}, {"section": "cakes", "name": "Designer / custom cake", "price": null, "note": "Tell us the flavour, size and design", "art": "cake", "colour": "#F4A3BD", "available": true, "img": "images/cake-space.jpg"}, {"section": "cakes", "name": "Cupcakes (minimum 10)", "price": null, "note": "Eggless. Price depends on design", "art": "muffin", "colour": "#F4A3BD", "available": true, "img": "images/cupcakes-box.jpg"}, {"section": "cakes", "name": "Tub cakes", "price": null, "note": "Cake layers in a jar", "art": "jar", "colour": "#8A4B33", "available": true}, {"section": "kits", "name": "Bal Krishna kit", "price": null, "note": "1 big figure. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-krishna.jpg"}, {"section": "kits", "name": "Ganesha on lotus kit", "price": null, "note": "1 big figure. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-ganesha.jpg"}, {"section": "kits", "name": "Animal friends kit", "price": null, "note": "Teddy, hippo, lion and butterfly. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-animals.jpg"}, {"section": "kits", "name": "Mermaid and friends kit", "price": null, "note": "Mermaid tail, lion, teddy and butterfly. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-animals-mermaid.jpg"}, {"section": "kits", "name": "Fairy and teddy kit", "price": null, "note": "2 figures. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-fairy.jpg"}, {"section": "kits", "name": "Cottage and teddy kit", "price": null, "note": "2 figures. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-house.jpg"}, {"section": "kits", "name": "Cars and trucks kit", "price": null, "note": "3 vehicles. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-vehicles.jpg"}, {"section": "kits", "name": "Vehicles and shell kit", "price": null, "note": "3 vehicles and a shell. 6 colours and a brush included", "art": "kit", "colour": "#F7C948", "available": true, "img": "images/kit-vehicles-shell.jpg"}, {"section": "boxes", "name": "Christmas box", "price": null, "note": "6 muffins + 250 g healthy cookies, gift-packed", "art": "box", "colour": "#C92A62", "available": true}, {"section": "boxes", "name": "Kids’ gift box", "price": null, "note": "1 painting kit + 2 cupcakes", "art": "box", "colour": "#4FC1C6", "available": true}, {"section": "boxes", "name": "Birthday party package", "price": null, "note": "Cake + cupcakes + a painting kit for every child", "art": "cake", "colour": "#F7C948", "available": true, "img": "images/cake-rainbow.jpg"}];
+let MENU=[];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okImg=v=>/^images\/[\w.-]+\.(jpe?g|png|webp)$/.test(v||'')||/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(v||'');
 const col=c=>/^#[0-9a-f]{3,6}$/i.test(c)?c:'#C88A4A';
 function art(k,c){c=col(c);const v='viewBox="0 0 64 64" aria-hidden="true"';
  if(k==='muffin')return`<svg ${v}><path d="M12 34h40l-5 24H17z" fill="#F4A3BD"/><path d="M22 34l2 24M32 34v24M42 34l-2 24" stroke="#E07C9E" stroke-width="2"/><path d="M8 36c-3-14 8-20 14-18 3-9 17-10 21-2 10-2 15 8 13 20z" fill="${c}"/><circle cx="24" cy="26" r="2" fill="#FFF7EF" opacity=".8"/><circle cx="38" cy="24" r="2" fill="#FFF7EF" opacity=".8"/><circle cx="31" cy="31" r="2" fill="#4A1428" opacity=".5"/></svg>`;
@@ -302,7 +353,8 @@ function art(k,c){c=col(c);const v='viewBox="0 0 64 64" aria-hidden="true"';
  return`<svg ${v}><rect x="10" y="26" width="44" height="30" rx="4" fill="${c}"/><rect x="7" y="18" width="50" height="11" rx="3" fill="${c}" opacity=".8"/><rect x="29" y="18" width="6" height="38" fill="#F7C948"/><path d="M32 18c-8-12-18-6-12-1 4 3 12 1 12 1zm0 0c8-12 18-6 12-1-4 3-12 1-12 1z" fill="#F7C948"/></svg>`;
 }
 
-const GALLERY=[{"src": "images/cake-space.jpg", "cap": "Space adventure cake, 2 tiers"}, {"src": "images/cake-mermaid.jpg", "cap": "Mermaid ocean cake, 2 tiers"}, {"src": "images/kit-krishna.jpg", "cap": "Bal Krishna painting kit"}, {"src": "images/cake-rainbow.jpg", "cap": "Rainbow rosette cake"}, {"src": "images/cake-superhero.jpg", "cap": "Superhero theme cake, 2 tiers"}, {"src": "images/kit-ganesha.jpg", "cap": "Ganesha on lotus painting kit"}, {"src": "images/cake-biryani.jpg", "cap": "Biryani-design cake"}, {"src": "images/cake-half-birthday.jpg", "cap": "Half-birthday cake"}, {"src": "images/kit-with-paints.jpg", "cap": "Every kit comes with colours and a brush"}, {"src": "images/cake-caramel.jpg", "cap": "Caramel crunch drip cake"}, {"src": "images/cake-basketball.jpg", "cap": "Basketball court cake"}, {"src": "images/kit-animals.jpg", "cap": "Animal friends kit"}, {"src": "images/cake-car.jpg", "cap": "Car cake"}, {"src": "images/cupcakes-box.jpg", "cap": "Cupcakes, box of 6"}, {"src": "images/kit-fairy.jpg", "cap": "Fairy and teddy kit"}, {"src": "images/cake-santa.jpg", "cap": "Santa face cake"}, {"src": "images/kit-animals-mermaid.jpg", "cap": "Mermaid tail and friends kit"}, {"src": "images/kit-house.jpg", "cap": "Cottage and teddy kit"}, {"src": "images/kit-vehicles.jpg", "cap": "Cars and trucks kit"}, {"src": "images/kit-vehicles-shell.jpg", "cap": "Vehicles and shell kit"}];
+const PHOTOS=[{"src": "images/cake-space.jpg", "cap": "Space adventure cake, 2 tiers"}, {"src": "images/cake-mermaid.jpg", "cap": "Mermaid ocean cake, 2 tiers"}, {"src": "images/kit-krishna.jpg", "cap": "Bal Krishna painting kit"}, {"src": "images/cake-rainbow.jpg", "cap": "Rainbow rosette cake"}, {"src": "images/cake-superhero.jpg", "cap": "Superhero theme cake, 2 tiers"}, {"src": "images/kit-ganesha.jpg", "cap": "Ganesha on lotus painting kit"}, {"src": "images/cake-biryani.jpg", "cap": "Biryani-design cake"}, {"src": "images/cake-half-birthday.jpg", "cap": "Half-birthday cake"}, {"src": "images/kit-with-paints.jpg", "cap": "Every kit comes with colours and a brush"}, {"src": "images/cake-caramel.jpg", "cap": "Caramel crunch drip cake"}, {"src": "images/cake-basketball.jpg", "cap": "Basketball court cake"}, {"src": "images/kit-animals.jpg", "cap": "Animal friends kit"}, {"src": "images/cake-car.jpg", "cap": "Car cake"}, {"src": "images/cupcakes-box.jpg", "cap": "Cupcakes, box of 6"}, {"src": "images/kit-fairy.jpg", "cap": "Fairy and teddy kit"}, {"src": "images/cake-santa.jpg", "cap": "Santa face cake"}, {"src": "images/kit-animals-mermaid.jpg", "cap": "Mermaid tail and friends kit"}, {"src": "images/kit-house.jpg", "cap": "Cottage and teddy kit"}, {"src": "images/kit-vehicles.jpg", "cap": "Cars and trucks kit"}, {"src": "images/kit-vehicles-shell.jpg", "cap": "Vehicles and shell kit"}].map(g=>({...g,oven:/cake-(space|mermaid|rainbow|superhero|biryani|half-birthday|caramel|basketball)/.test(g.src)}));
+let GALLERY=PHOTOS;
 const cart={};
 let lbi=0;
 function lbShow(i){lbi=(i+GALLERY.length)%GALLERY.length;const g=GALLERY[lbi];$('lbImg').src=g.src;$('lbImg').alt=g.cap;$('lbCap').textContent=g.cap}
@@ -322,7 +374,7 @@ function draw(){
  if(typeof showAgain==='function')showAgain();
 }
 function card(m){const q=cart[m.id]||0;
- const pic=/^images\/[\w.-]+\.(jpe?g|png|webp)$/.test(m.img||'')?`<button type="button" class="ph" data-zoom="${esc(m.img)}" aria-label="See photo of ${esc(m.name)}"><img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy"></button>`:art(m.art,m.col);
+ const pic=okImg(m.img)?`<button type="button" class="ph" data-zoom="${esc(m.img)}" aria-label="See photo of ${esc(m.name)}"><img src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy"></button>`:art(m.art,m.col);
  return`<article class="item${q?' on':''}">${pic}<div><h3>${esc(m.name)}</h3>${m.note?`<p class="note">${esc(m.note)}</p>`:''}<div class="buy"><span class="price${m.price==null?' ask':''}">${m.price==null?'Price: ask':rupee(m.price)}</span>${q?`<span class="step"><button type="button" data-dec="${m.id}" aria-label="One less ${esc(m.name)}">−</button><output>${q}</output><button type="button" data-inc="${m.id}" aria-label="One more ${esc(m.name)}">+</button></span>`:`<button type="button" class="add" data-inc="${m.id}">Add</button>`}</div></div></article>`}
 
 function lines(){return MENU.filter(m=>cart[m.id]).map(m=>({m,q:cart[m.id]}))}
@@ -387,12 +439,6 @@ const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${Str
 $('date').min=iso(d);
 try{const me=JSON.parse(localStorage.getItem('sraksh-me')||'{}');if(me.n)$('name').value=me.n;if(me.f)$('flat').value=me.f}catch(_){}
 
-fetch('menu.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
- if(j.notice)document.querySelector('.fest b').textContent=j.notice;
- const it=(j.items||[]).filter(x=>x&&x.name&&x.available!==false&&SECTIONS.some(s=>s.id===x.section));
- if(it.length){const had=lines().map(x=>[x.m.name,x.q]);for(const k in cart)delete cart[k];MENU=it.map((x,i)=>({id:'m'+i,sec:x.section,name:String(x.name),price:x.price==null||x.price===''?null:+x.price,note:String(x.note||''),art:String(x.art||'cookie'),col:String(x.colour||''),img:String(x.img||'')}));had.forEach(([n,q])=>{const m=MENU.find(m=>m.name===n);if(m)cart[m.id]=q});draw()}
-}).catch(()=>{});
-$('track').innerHTML=GALLERY.map(g=>`<button type="button" class="shot" data-zoom="${esc(g.src)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" loading="lazy"><span>${esc(g.cap)}</span></button>`).join('');
 const step=d=>$('track').scrollBy({left:d*($('track').clientWidth*0.8),behavior:'smooth'});
 $('gPrev').onclick=()=>step(-1);$('gNext').onclick=()=>step(1);
 $('track').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
@@ -402,9 +448,12 @@ $('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').classList.rem
 document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('open'))return;if(e.key==='Escape')$('lb').classList.remove('open');if(e.key==='ArrowRight')lbShow(lbi+1);if(e.key==='ArrowLeft')lbShow(lbi-1)});
 
 /* ---------- oven: the dial shows her real cakes ---------- */
-const CAKES=GALLERY.filter(g=>/cake-(space|mermaid|rainbow|superhero|biryani|half-birthday|caramel|basketball)/.test(g.src));
-let ci=0,turn=0;
-$('dialbox').insertAdjacentHTML('afterbegin',CAKES.map((_,i)=>`<i style="transform:rotate(${i*360/CAKES.length}deg) translateY(-48px)"></i>`).join(''));
+let CAKES=[],ci=0,turn=0;
+function setOven(){CAKES=GALLERY.filter(g=>g.oven);ci=turn=0;$('dialbox').querySelectorAll('i').forEach(x=>x.remove());
+ $('dialbox').insertAdjacentHTML('afterbegin',CAKES.map((_,i)=>`<i style="transform:rotate(${i*360/CAKES.length}deg) translateY(-48px)"></i>`).join(''));
+ document.querySelector('.oven').hidden=!CAKES.length;if(CAKES.length)oven();
+ $('track').innerHTML=GALLERY.map(g=>`<button type="button" class="shot" data-zoom="${esc(g.src)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" loading="lazy"><span>${esc(g.cap)}</span></button>`).join('');
+ document.querySelector('.gal').hidden=!GALLERY.length}
 function oven(fx){const g=CAKES[ci];$('ovenImg').src=g.src;$('ovenImg').alt=g.cap;$('glass').dataset.zoom=g.src;$('glass').setAttribute('aria-label','See a big photo: '+g.cap);$('lcd').textContent=g.cap;
  $('dial').style.rotate=turn*360/CAKES.length+'deg';[...$('dialbox').querySelectorAll('i')].forEach((d,i)=>d.classList.toggle('on',i===ci));
  if(fx){$('glass').classList.remove('bake');void $('glass').offsetWidth;$('glass').classList.add('bake')}
@@ -446,7 +495,117 @@ $('plan').onclick=()=>{const m=partyItem();if(m)openWith(m,'Party for ',kids+' c
 /* ---------- tie the ribbon ---------- */
 $('wrapit').onclick=()=>{const g=$('gift');g.hidden=false;void g.offsetWidth;g.classList.add('on');g.focus()};
 $('gift').onclick=()=>{$('gift').classList.remove('on');window.scrollTo(0,0);setTimeout(()=>{$('gift').hidden=true},320)};
-oven();pots();party();draw();
+
+/* ================= her kitchen ================= */
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}},del(k){try{localStorage.removeItem(k)}catch(_){}}};
+const ARTS={muffin:'Muffin',cookie:'Cookie',cake:'Cake',jar:'Jar',kit:'Paints',box:'Gift box'},TINTS=['#F2D28B','#D9A15B','#6B3A2A','#F4A3BD','#C92A62','#F7C948','#4FC1C6','#7BA05B'];
+const cut=(v,n)=>String(v??'').slice(0,n);
+/* every menu is cleaned before use, because links and files can come from anyone */
+function cleanMenu(j){
+ const items=(Array.isArray(j?.items)?j.items:[]).slice(0,80).filter(x=>x&&x.name).map(x=>{const p=x.price===null||x.price===''||x.price===undefined?null:Number(x.price);
+  return{section:SECTIONS.some(s=>s.id===x.section)?x.section:'cakes',name:cut(x.name,60),price:Number.isFinite(p)?Math.min(99999,Math.max(0,Math.round(p))):null,note:cut(x.note,140),art:Object.hasOwn(ARTS,x.art)?x.art:'cookie',colour:col(x.colour),available:x.available!==false,img:okImg(x.img)?x.img:''}});
+ const g=Array.isArray(j?.gallery)?j.gallery.slice(0,60).filter(p=>p&&okImg(p.src)).map(p=>({src:p.src,cap:cut(p.cap,60),oven:!!p.oven})):PHOTOS;
+ return{notice:cut(j?.notice,90),items,gallery:g}}
+let site=cleanMenu({notice:'Planning a party? Order at least 2 days ahead.',items:BASE}),K=null;
+const mine=()=>{const d=store.get('sraksh-menu');return d?cleanMenu(d):null};
+function use(j){for(const k in cart)delete cart[k];
+ MENU=j.items.filter(x=>x.available).map((x,i)=>({id:'m'+i,sec:x.section,name:x.name,price:x.price,note:x.note,art:x.art,col:x.colour,img:x.img}));
+ document.querySelector('.fest b').textContent=j.notice;document.querySelector('.fest').hidden=!j.notice;GALLERY=j.gallery;tab='all';setOven();draw()}
+
+/* the link she sends holds the menu itself, so no server or password is needed. Her own new photos are too big for a link. */
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function pipe(u,t){const rd=new Blob([u]).stream().pipeThrough(t).getReader(),out=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;if((n+=value.length)>5e5)throw Error('too big');out.push(value)}return new Uint8Array(await new Blob(out).arrayBuffer())}
+const base0=cleanMenu({items:BASE}).items,slim=x=>({...x,img:/^images\//.test(x.img)?x.img:''});
+async function toLink(j){
+ const it=j.items.filter(x=>x.available).map(slim).map(x=>{const i=base0.findIndex(b=>b.name===x.name);if(i<0)return x;const d={};for(const k in x)if(x[k]!==base0[i][k])d[k]=x[k];return Object.keys(d).length?[i,d]:i});
+ const raw=new TextEncoder().encode(JSON.stringify({n:j.notice,i:it})),home=/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://legaleagles.github.io/Sraksh/';
+ return window.CompressionStream?home+'#m-1'+b64(await pipe(raw,new CompressionStream('deflate-raw'))):home+'#m-0'+b64(raw)}
+async function fromLink(h){let u=unb64(h.slice(4));if(h[3]==='1')u=await pipe(u,new DecompressionStream('deflate-raw'));const p=JSON.parse(new TextDecoder().decode(u));
+ const j=cleanMenu({notice:p.n,items:p.i.map(e=>typeof e==='number'?base0[e]:Array.isArray(e)?{...base0[e[0]],...e[1]}:e).filter(Boolean).map(slim)});if(!j.items.length)throw Error('empty');return{...j,gallery:site.gallery}}
+
+let tt;const toast=t=>{const e=$('toast');e.textContent=t;try{e.hidePopover();e.showPopover()}catch(_){}e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)};
+const save=()=>{const ok=store.set('sraksh-menu',K);if(!ok)toast('This phone could not save that. Remove a photo or turn off private browsing.');return ok};
+const thumb=x=>x.img?`<img src="${esc(x.img)}" alt="">`:art(x.art,x.colour);
+const knob=(on,attr,label)=>`<button type="button" class="gas" ${attr} aria-pressed="${on}" aria-label="${esc(label)}"><i></i>${on?'On':'Off'}</button>`;
+function kitchen(){
+ $('kList').innerHTML=SECTIONS.map(s=>`<h3>${esc(s.name)}</h3>`+K.items.map((x,i)=>x.section!==s.id?'':`<div class="kr${x.available?'':' off'}"><div class="th">${thumb(x)}</div><button type="button" class="nm" data-kedit="${i}">${esc(x.name)}<u>Edit</u></button>${knob(x.available,`data-kon="${i}"`,'Show '+x.name)}<label class="rs"><span>₹</span><input type="number" inputmode="numeric" min="0" placeholder="ask" data-kpr="${i}" value="${x.price??''}" aria-label="Price of ${esc(x.name)}"></label></div>`).join('')).join('');
+ $('kNotice').value=K.notice;
+ $('kPics').innerHTML=K.gallery.map((g,i)=>`<div class="kr"><div class="th"><img src="${esc(g.src)}" alt=""></div><input class="cap" data-kcap="${i}" maxlength="60" value="${esc(g.cap)}" aria-label="Name of this photo">${knob(g.oven,`data-kov="${i}"`,'In the oven: '+g.cap)}<button type="button" class="rm" data-krm="${i}">Remove</button></div>`).join('')}
+$('kitchen').addEventListener('change',e=>{const D=e.target.dataset;
+ if('kpr' in D){const v=e.target.value.trim(),x=K.items[D.kpr];x.price=v===''?null:Math.min(99999,Math.max(0,Math.round(+v||0)));e.target.value=x.price??'';save()}
+ else if('kcap' in D){K.gallery[D.kcap].cap=e.target.value.trim();save()}
+ else if(e.target.id==='kNotice'){K.notice=e.target.value.trim();if(save())toast('Saved')}});
+$('kitchen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if('kon' in D){const x=K.items[D.kon];x.available=!x.available;save();kitchen();document.querySelector(`[data-kon="${D.kon}"]`).focus({preventScroll:true})}
+ else if('kov' in D){const g=K.gallery[D.kov];g.oven=!g.oven;save();kitchen();document.querySelector(`[data-kov="${D.kov}"]`).focus({preventScroll:true})}
+ else if('krm' in D){if(!D.sure){D.sure=1;b.textContent='Sure?';return}K.gallery.splice(+D.krm,1);save();kitchen();toast('Photo removed')}
+ else if('kedit' in D)editItem(+D.kedit)});
+async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const c=document.createElement('canvas'),z=Math.min(1,800/Math.max(i.width,i.height));c.width=Math.round(i.width*z);c.height=Math.round(i.height*z);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.76)}finally{URL.revokeObjectURL(u)}}
+$('kPhoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let src;try{src=await shrink(f)}catch(_){return toast('That photo could not be opened. Choose a JPG or PNG photo.')}
+ K.gallery.unshift({src,cap:'New cake',oven:true});if(!save()){K.gallery.shift();return}kitchen();const c=document.querySelector('[data-kcap="0"]');c.focus();c.select();toast('Photo added. Type its name.')};
+
+const dlg=$('kdlg'),pop=(t,h)=>{$('kdlgB').innerHTML=`<button type="button" class="close" data-x aria-label="Close">×</button><h2>${t}</h2>${h}`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))dlg.close()});
+function editItem(i){
+ const isNew=i==null,x=isNew?{section:'cakes',name:'',price:null,note:'',art:'cake',colour:'#F4A3BD',available:true,img:''}:{...K.items[i]};
+ pop(isNew?'New item':'Edit item',`<form id="kf"><div class="full kph"><div class="th" id="kTh"></div><div><label class="kbtn">Choose photo<input type="file" id="kFile" accept="image/*" hidden></label><button type="button" class="klink" id="kNo">Use a drawing</button></div></div>
+ <fieldset id="kDraw"><legend>Drawing and colour</legend><div class="arts">${Object.entries(ARTS).map(([k,n])=>`<label><input type="radio" name="kart" value="${k}" ${k===x.art?'checked':''}><span>${art(k,x.colour)}${n}</span></label>`).join('')}</div><div class="tints">${[...new Set([x.colour,...TINTS])].map(c=>`<label style="--c:${c}"><input type="radio" name="kcol" value="${c}" ${c===x.colour?'checked':''} aria-label="Colour ${c}"><span></span></label>`).join('')}</div></fieldset>
+ <label class="full">Name<input id="kName" maxlength="60" required value="${esc(x.name)}"></label>
+ <label>Price in ₹<input id="kPrice" type="number" inputmode="numeric" min="0" placeholder="Empty = ask" value="${x.price??''}"></label>
+ <label>Where it goes<select id="kSec">${SECTIONS.map(s=>`<option value="${s.id}" ${s.id===x.section?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+ <label class="full">Short note<input id="kNote" maxlength="140" value="${esc(x.note)}" placeholder="Size, flavour or what is inside"></label>
+ <p class="kerr full" id="kErr" role="alert"></p><button class="kbtn solid full">Save item</button>${isNew?'':'<button type="button" class="klink full" id="kDel">Delete this item</button>'}</form>`);
+ const show=()=>{$('kTh').innerHTML=thumb(x);$('kNo').hidden=!x.img;$('kDraw').hidden=!!x.img};show();
+ $('kDraw').onchange=e=>{if(e.target.name==='kart')x.art=e.target.value;else x.colour=e.target.value;show()};
+ $('kNo').onclick=()=>{x.img='';show()};
+ $('kFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)try{x.img=await shrink(f);show()}catch(_){$('kErr').textContent='That photo could not be opened. Choose a JPG or PNG photo.'}};
+ $('kf').onsubmit=e=>{e.preventDefault();const old=JSON.stringify(K),n=cleanMenu({items:[{...x,name:$('kName').value.trim(),price:$('kPrice').value.trim(),section:$('kSec').value,note:$('kNote').value.trim()}]}).items[0];
+  if(!n)return $('kErr').textContent='Type a name for the item.';
+  if(K.items.some((y,k)=>k!==i&&y.name===n.name))return $('kErr').textContent='Another item has this name. Give this one a different name.';
+  if(isNew)K.items.push(n);else K.items[i]=n;
+  if(!save()){K=JSON.parse(old);return $('kErr').textContent='Not saved: this phone is out of space for photos. Use a drawing, or remove another photo.'}
+  dlg.close();kitchen();toast('Item saved')};
+ if(!isNew)$('kDel').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete';return}K.items.splice(i,1);save();dlg.close();kitchen();toast('Item deleted')}}
+$('kAdd').onclick=()=>editItem();
+
+$('kSend').onclick=async()=>{
+ if(!K.items.some(x=>x.available))return toast('Every item is off. Turn on at least one first.');
+ const u=await toLink(K),own=K.items.some(x=>x.available&&x.img.startsWith('data:'))||K.gallery.some(g=>g.src.startsWith('data:')),secs=SECTIONS.filter(s=>K.items.some(x=>x.available&&x.section===s.id));
+ pop('Send your menu',`<p>Neighbours who open this link see your items and prices, and order on WhatsApp.</p>${own?'<p class="khint">New photos you added show in the picture below, but not in the link. Use “Send menu file” to put them on the website.</p>':''}
+ <a class="kbtn solid" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Fresh from Sraksh! See the menu and order here:\n'+u)}">Send link on WhatsApp</a><button type="button" class="kbtn" id="kCopy">Copy link</button>
+ <h3>Picture for WhatsApp status</h3><div class="ksec">${secs.map((s,i)=>`<label><input type="radio" name="kps" value="${s.id}" ${i?'':'checked'}><span>${esc(s.name)}</span></label>`).join('')}</div><img id="kPoster" alt="Your menu as a picture"><button type="button" class="kbtn" id="kShare" hidden>Share picture</button><p class="khint">Or press and hold the picture to save it.</p>`);
+ $('kCopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(_){toast('This phone did not allow copying.')}};
+ document.querySelectorAll('[name=kps]').forEach(q=>q.onchange=()=>poster(q.value));poster(secs[0].id)};
+const loadImg=u=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=u});let pn=0;
+async function poster(sec){const me=++pn,all=K.items.filter(x=>x.available&&x.section===sec),l=all.slice(0,8),F=(w,z)=>`${w} ${z}px Fredoka, sans-serif`;
+ await Promise.all([500,600,700].map(w=>document.fonts.load(F(w,40)))).catch(()=>{});
+ const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');x.textAlign='center';
+ const fit=(t,w,z,cx,y,max)=>{do x.font=F(w,z);while(x.measureText(t).width>max&&(z-=2)>16);x.fillText(t,cx,y)};
+ x.fillStyle='#FFF7EF';x.fillRect(0,0,1080,1920);x.fillStyle='#6B1E3A';x.fillRect(0,0,1080,410);x.fillStyle='#FF8FB4';fit('Sraksh',700,190,540,205,980);x.fillStyle='#FFF7EF';fit(SECTIONS.find(s=>s.id===sec).name,600,74,540,315,980);x.fillStyle='#F7C948';fit('Homemade in our community',500,42,540,378,980);
+ const n=l.length===1?1:2,rows=Math.ceil(l.length/n),h=1270/rows,w=1080/n,P=Math.min(w*.84,h-140);
+ await Promise.all(l.map(async(d,i)=>{const q=i/n|0,k=q===rows-1?l.length-q*n:n,cx=540+(i%n-(k-1)/2)*w,y=425+q*h+(h-P-125)/2;
+  try{const im=await loadImg(d.img||'data:image/svg+xml,'+encodeURIComponent(art(d.art,d.colour).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"')));
+   x.save();x.beginPath();x.roundRect(cx-P/2,y,P,P,34);x.fillStyle='#FCE3EA';x.fill();x.clip();const z=(d.img?Math.max:Math.min)(P/im.width,P/im.height)*(d.img?1:.86);x.drawImage(im,cx-im.width*z/2,y+P/2-im.height*z/2,im.width*z,im.height*z);x.restore()}catch(_){}
+  x.fillStyle='#3F2530';fit(d.name,600,42,cx,y+P+48,w-36);x.fillStyle='#C92A62';fit(d.price==null?'Ask for price':rupee(d.price),700,d.price==null?40:54,cx,y+P+104,w-36)}));
+ x.fillStyle='#F7C948';x.fillRect(0,1720,1080,200);x.fillStyle='#4A1428';fit(all.length>l.length?`And ${all.length-l.length} more. Order 2 days ahead`:'Order 2 days ahead',700,64,540,1800,1000);fit('legaleagles.github.io/Sraksh',600,50,540,1874,1000);
+ if(me!==pn||!$('kPoster'))return;$('kPoster').src=c.toDataURL('image/jpeg',.9);
+ c.toBlob(b=>{const f=new File([b],'sraksh-menu.jpg',{type:'image/jpeg'}),t=$('kShare');if(t&&navigator.canShare?.({files:[f]})){t.hidden=false;t.onclick=()=>navigator.share({files:[f]}).catch(()=>{})}},'image/jpeg',.9)}
+$('kFileOut').onclick=async()=>{const f=new File([JSON.stringify(K,null,1)],'menu.json',{type:'application/json'});
+ if(navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3);toast('Look for menu.json in your downloads')};
+$('kFileIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';try{const j=cleanMenu(JSON.parse(await f.text()));if(!j.items.length)throw 0;K=j;if(save()){kitchen();toast('Menu opened')}}catch(_){toast('That is not a menu file. Choose menu.json.')}};
+$('kReset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to erase your changes on this phone';return}delete b.dataset.sure;b.textContent='Go back to the website’s menu';store.del('sraksh-menu');K=JSON.parse(JSON.stringify(site));kitchen();toast('Website menu is back')};
+
+async function route(){const h=location.hash;if(dlg.open)dlg.close();$('sheet').classList.remove('open');
+ const adm=h==='#kitchen';document.body.classList.toggle('adm',adm);
+ if(adm){K=mine()||JSON.parse(JSON.stringify(site));kitchen();scrollTo(0,0);return}
+ const b=$('own');b.hidden=true;
+ if(h.startsWith('#m-')){try{use(await fromLink(h))}catch(_){use(site);b.hidden=false;b.textContent='That menu link is incomplete. Ask Sraksh to send it again. This is the menu from the website.'}}
+ else{const d=mine();use(d||site);if(d){b.hidden=false;b.innerHTML='This is your own menu, saved on this phone only. <a href="#kitchen">Back to kitchen</a>'}}}
+$('toK').onclick=()=>{location.hash='kitchen'};$('toShop').onclick=()=>{location.hash='shop';scrollTo(0,0)};
+addEventListener('hashchange',()=>{if(/^#(kitchen|shop|m-.*)?$/.test(location.hash))route()});
+pots();party();use(site);
+fetch('menu.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const c=cleanMenu(j);if(c.items.length)site=c}).catch(()=>{}).finally(route);
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

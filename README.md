@@ -13,6 +13,13 @@ paint pots colour a teddy, candles count the children for a party, and a ribbon 
 - `menu.json` holds the menu, prices and the yellow notice strip.
 - `robots.txt` asks search engines not to list the site. The page reads it each time it loads.
 
+## Her kitchen
+Open `https://legaleagles.github.io/Sraksh/#kitchen`. No password and no GitHub token.
+She can add, edit, hide and delete items, set prices, change photos and the yellow strip, and choose which cakes show in the oven.
+Changes are saved on her phone only. **Send your menu** makes a link that carries the items and prices, plus a picture for WhatsApp status.
+New photos are too big for the link. **Send menu file** gives a `menu.json` with everything in it: commit it here to update the website for everyone.
+The WhatsApp number is never taken from a link or a file.
+
 ## Changing the menu or prices
 1. Open `menu.json` on GitHub (in the website or the GitHub mobile app) and tap the pencil to edit.
 2. Change what you need:
