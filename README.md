@@ -4,6 +4,10 @@ Order page for Sraksh: eggless muffins, healthy cookies, cakes and DIY painting 
 
 Customers tap items, pick a date at least 2 days ahead, and press **Send on WhatsApp**. WhatsApp opens with the whole order already typed. Nothing is stored on the site.
 
+## The look
+Controls are things from a bakery and a painting box: an oven dial shows her real cakes, a muffin tin filters the menu,
+paint pots colour a teddy, candles count the children for a party, and a ribbon closes the page.
+
 ## Files
 - `index.html` is the page. Plain HTML, CSS and JS, with no build step.
 - `menu.json` holds the menu, prices and the yellow notice strip.

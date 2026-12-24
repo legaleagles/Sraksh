@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Sraksh order page</title>
-<meta name="claude:search" content="An order page for a small home bakery called Sraksh, selling eggless muffins, healthy cookies, theme cakes and DIY painting kits, with a photo gallery of her real cakes and kits. Visitors tap items to build an order, pick a date and send the order to the baker on WhatsApp with one button. Pink and maroon design with drawn cupcakes and cookies, like a neighbourhood bakery menu or shop catalogue.">
+<meta name="claude:search" content="An order page for a small home bakery called Sraksh, selling eggless muffins, healthy cookies, theme cakes and DIY painting kits, with a photo gallery of her real cakes and kits. Visitors tap items to build an order, pick a date and send the order to the baker on WhatsApp with one button. Visitors turn an oven dial to see her cakes, filter the menu with a muffin tin, paint a teddy and add birthday candles. Pink and maroon design, like a neighbourhood bakery menu or shop catalogue.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 17h18l-3 12H10z' fill='%23F7C948'/%3E%3Cpath d='M5 18c-2-8 5-9 7-8 2-6 9-5 10 0 5-1 7 4 5 8z' fill='%23C92A62'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FFF7EF,#1F1218);--card:light-dark(#FFFDF9,#2B1A22);--ink:light-dark(#3F2530,#F6E7EC);--soft:light-dark(#7A5562,#C9AAB5);--maroon:light-dark(#6B1E3A,#4A1428);--pink:light-dark(#C92A62,#FF7AA6);--blush:light-dark(#FCE3EA,#3A2230);--gold:#F7C948;--line:light-dark(#F0D7DF,#45303A)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
 h1,h2,h3{font-family:Fredoka,'Nunito Sans',sans-serif;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -23,34 +25,46 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-.hero{background:#6B1E3A;color:#FFF7EF}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:36px 32px}
-.hero h1{font-size:clamp(44px,8vw,72px);font-weight:700;color:#FF8FB4}
-.hero .tag{font-family:Fredoka,sans-serif;font-size:clamp(22px,3.2vw,30px);font-weight:500;margin:6px 0 14px}
-.hero p{margin:0 0 16px;max-width:34em;color:#F6DCE5}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:#8A2D50;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.metal{background:linear-gradient(180deg,#9BA3A8,#F8FAFB 18%,#C9D0D3 46%,#F0F3F4 64%,#98A1A6)}
+.hero{background:#6B1E3A;color:#FFF7EF;overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px 56px;align-items:center;padding-block:40px 44px}
+.hero h1{font-size:clamp(60px,18vw,120px);font-weight:700;color:#FF8FB4;line-height:.9}
+.hero .tag{font-family:Fredoka,sans-serif;font-size:clamp(22px,3.2vw,30px);font-weight:500;margin:6px 0 10px}
+.hero p{margin:0 0 16px;max-width:32em;color:#F6DCE5}
+.hero .oven{grid-area:1/2/3/3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-self:start}
+.chips span{background:#8A2D50;border-radius:8px;padding:6px 12px;font-weight:700;font-size:14px}
 .chips span.y{background:var(--gold);color:#4A1428}
-.collage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;height:340px;overflow:hidden}
-.collage img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:20px;display:block;border:3px solid #8A2D50}
-.collage .big{grid-row:1/3}
-@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.collage{height:260px}}
+.oven{position:relative;background:#FBD3DF;border-radius:22px;padding:14px;color:#4A1428;box-shadow:0 20px 34px #2A071580,inset 0 0 0 3px #FFF0F5}
+.oven::after{content:"";position:absolute;left:9%;right:9%;bottom:-12px;height:12px;background:linear-gradient(90deg,#3B2029 0 13%,transparent 13% 87%,#3B2029 87%)}
+.panel1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border-radius:12px;padding:12px 14px}
+.dialbox{position:relative;width:104px;height:104px;display:grid;place-items:center}
+.dialbox i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#7D868B}
+.dialbox i.on{background:#E5332A;box-shadow:0 0 8px #FF5A4F}
+#dial{width:74px;height:74px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 38% 30%,#FF7FA8,#C92A62 60%,#8E1743);box-shadow:0 5px 9px #0007,0 0 0 4px #FFF7EF;transition:rotate .4s cubic-bezier(.3,1.5,.6,1)}
+#dial::after{content:"";display:block;width:7px;height:26px;margin:-22px auto 0;border-radius:4px;background:#FFF7EF}
+.lcd{background:#2B1119;color:#FFD98A;border-radius:8px;padding:9px 12px;font-family:Fredoka,sans-serif;font-size:19px;font-weight:500;line-height:1.15;min-height:62px;display:grid;align-items:center}
+.panel1 small{display:block;font-weight:700;font-size:13px;margin-top:5px}
+.door{margin-top:12px;background:#F6B9CB;border-radius:14px;padding:12px 14px 14px}
+.bar1{height:16px;border-radius:9px;margin:0 8% 12px;box-shadow:0 5px 5px #4A142855}
+.glass{position:relative;display:block;width:100%;padding:0;border:7px solid #3B2029;border-radius:16px;overflow:hidden;background:#1B0A10;aspect-ratio:1;cursor:zoom-in}
+.glass img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+.glass::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 0,#FFC56C66,transparent 60%),linear-gradient(115deg,transparent 38%,#ffffff2e 39% 47%,transparent 48% 53%,#ffffff1c 54% 57%,transparent 58%);pointer-events:none}
+.glass.bake img{animation:bake .7s}
+@keyframes bake{0%{filter:brightness(.05)}45%{filter:brightness(.25) sepia(1)}70%{filter:brightness(1.5)}100%{filter:none}}
+.like{width:100%;margin-top:12px;min-height:50px;border:0;border-radius:10px;background:var(--gold);color:#4A1428;font-weight:800;font-size:17px;cursor:pointer}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:22px 36px;gap:14px}.hero .oven{grid-area:auto}.hero p{display:none}.hero .tag{margin-bottom:0}.chips{margin-top:18px}}
 </style>
-<header class="hero">
-<div class="wrap">
-<div>
-<h1>Sraksh</h1>
-<div class="tag">Enhancing your occasions</div>
-<p>Homemade cakes, cupcakes and muffins, healthy cookies, and DIY painting kits for kids. Tap what you’d like and send your order on WhatsApp in one go.</p>
+<header class="hero"><div class="wrap">
+<div><h1>Sraksh</h1><div class="tag">Enhancing your occasions</div>
+<p>Homemade cakes, cupcakes and muffins, healthy cookies, and DIY painting kits for kids. Tap what you’d like and send your order on WhatsApp in one go.</p></div>
+<div class="oven" role="group" aria-label="Cakes she has made">
+<div class="panel1 metal"><div class="dialbox" id="dialbox"><button type="button" id="dial" aria-label="Turn the dial to see the next cake"></button></div><div><div class="lcd" id="lcd" role="status"></div><small>Turn the dial to see her cakes.</small></div></div>
+<div class="door"><div class="bar1 metal"></div><button type="button" class="glass" id="glass"><img id="ovenImg" alt=""></button>
+<button type="button" class="like" id="like">I want a cake like this</button></div>
+</div>
 <div class="chips"><span class="y">Muffins &amp; cupcakes are eggless</span><span>Order 2 days ahead</span><span>Pick-up in our community</span></div>
-</div>
-<div class="collage">
-<img src="images/cake-space.jpg" alt="Two-tier space adventure cake with an astronaut and rocket" class="big">
-<img src="images/kit-krishna.jpg" alt="Bal Krishna painting kit figure">
-<img src="images/cake-rainbow.jpg" alt="Rainbow rosette birthday cake">
-</div>
-</div>
-</header>
+</div></header>
 
 <style>
 .fest{background:var(--gold);color:#4A1428}
@@ -62,15 +76,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 .again button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--maroon);color:#FFF7EF;font-weight:800;cursor:pointer}
 </style>
 <div class="again" id="again" hidden><div class="wrap"><span>Welcome back! Want the same as last time?</span><button type="button" id="againBtn">Repeat my last order</button></div></div>
-<div class="fest"><div class="wrap"><b>Christmas gift boxes are here. Order by 23 Dec.</b><a href="#boxes" data-tab="boxes">See the boxes ›</a></div></div>
+<div class="fest"><div class="wrap"><b>Planning a party? Order at least 2 days ahead.</b><a href="#boxes" data-tab="boxes">See the boxes ›</a></div></div>
 
 <style>
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
-.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#FFFDF9}
+.tin{padding-block:30px 4px;margin-bottom:26px}
+.tin h2{font-size:clamp(30px,5vw,44px);color:var(--pink);font-weight:600;margin-bottom:4px}
+.tin p{margin:0 0 14px;color:var(--soft)}
+.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;border-radius:22px;padding:18px 12px 14px;box-shadow:0 12px 20px #6B1E3A3d,inset 0 0 0 2px #fff}
+.tray button{border:0;background:none;padding:0;cursor:pointer;color:#3F2530;font-weight:800;font-size:15px;line-height:1.15;display:grid;justify-items:center;align-content:start;gap:8px}
+.well{position:relative;display:grid;place-items:center;width:min(100%,92px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#4F5A60,#8D979C 62%,#C9D0D3);box-shadow:inset 0 7px 11px #0008,0 2px 0 #fff}
+.well svg{width:66%;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.tray [aria-pressed=true] .well{background:radial-gradient(circle at 50% 38%,#FFC56C,#E8873A 62%,#C9D0D3)}
+.tray [aria-pressed=true] svg{transform:translateY(-12%) scale(1.3)}
+.tray [aria-pressed=true] b{background:#6B1E3A;color:#fff;border-radius:6px;padding:3px 8px;margin:-3px 0}
+@media(min-width:760px){.tray{grid-template-columns:repeat(6,minmax(0,1fr));padding:24px 20px 18px}}
 main{padding-block:20px 12px}
-.cat{margin:0 0 28px;scroll-margin-top:72px}
+.cat{margin:0 0 28px;scroll-margin-top:16px}
 .cat h2{font-size:clamp(26px,4vw,36px);color:var(--pink);font-weight:600}
 .cat .sub{color:var(--soft);margin:4px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
@@ -114,9 +135,61 @@ main{padding-block:20px 12px}
 <div class="galnav"><button type="button" id="gPrev" aria-label="Previous photos">‹</button><button type="button" id="gNext" aria-label="Next photos">›</button></div>
 </div></section>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img id="lbImg" alt=""><p id="lbCap"></p><div class="ctl"><button type="button" id="lbPrev" aria-label="Previous photo">‹</button><button type="button" id="lbClose">Close</button><button type="button" id="lbNext" aria-label="Next photo">›</button></div></div>
-<nav class="tabs" aria-label="Menu sections"><div class="wrap" id="tabs"></div></nav>
+<nav class="wrap tin" aria-label="Menu sections"><h2>What shall we bake?</h2><p>Tap a cup in the muffin tin.</p><div class="tray metal" id="tabs"></div></nav>
 <main class="wrap" id="menu"></main>
 
+<style>
+.paint{background:#12636B;color:#fff}
+.play .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 56px;align-items:center;padding-block:38px 42px}
+.play h2{font-size:clamp(34px,6vw,54px);font-weight:600}
+.play p{margin:8px 0 0;max-width:32em;font-size:17px}
+.paint .fig{background:#FFF7EF;border-radius:26px;padding:10px;box-shadow:inset 0 0 0 8px #D9EDEE}
+.paint .fig svg{display:block;width:100%;max-height:400px}
+.fig [data-p]{cursor:pointer;fill:#FCFAF6;stroke:#CFC4B6;stroke-width:3;transition:fill .25s}
+.fig [data-p]:focus-visible{outline:none;stroke:#C92A62;stroke-width:6}
+.pots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;padding:0 7px;margin:22px 0}
+.pots button{position:relative;width:100%;max-width:70px;aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 40% 34%,color-mix(in srgb,var(--c),#fff 30%),var(--c) 58%);box-shadow:0 0 0 4px #F4F7F8,0 0 0 6px #7FA9AD,0 7px 9px #0006,inset 0 4px 7px #0005}
+.pots [aria-pressed=true]{box-shadow:0 0 0 4px #F4F7F8,0 0 0 8px var(--gold),0 7px 9px #0006,inset 0 4px 7px #0005}
+.pots [aria-pressed=true]::after{content:"";position:absolute;left:58%;bottom:46%;width:9px;height:96%;border-radius:6px 6px 3px 3px;background:linear-gradient(#E0A458 0 62%,#C9D0D3 62% 80%,#3B2029 80%);rotate:28deg;transform-origin:50% 100%;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.play .go,.play .alt{min-height:50px;padding:0 22px;border-radius:10px;border:0;font-weight:800;font-size:17px;cursor:pointer}
+.play .go{background:var(--gold);color:#4A1428}.play .alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.party{background:#F7C948;color:#4A1428}
+.party .go{background:#6B1E3A;color:#fff}
+.party .cakebtn{border:0;background:none;padding:0;cursor:pointer;display:block;width:100%;max-width:430px;margin:0 auto}
+.party svg{display:block;width:100%;overflow:visible}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .45s infinite alternate ease-in-out}
+@keyframes fl{from{transform:scale(.9,1.05)}to{transform:scale(1.05,.92)}}
+.smoke{opacity:0}.out .fl{display:none}.out .smoke{animation:sm 1.3s ease-out}
+@keyframes sm{20%{opacity:.8}100%{opacity:0;transform:translateY(-26px)}}
+.num{display:flex;align-items:center;gap:16px;margin:16px 0;font-family:Fredoka,sans-serif;font-size:40px;font-weight:600;line-height:1}
+.num button{width:52px;height:52px;border:0;border-radius:10px;background:#fff;color:#4A1428;font-size:28px;cursor:pointer}
+.num span{min-width:46px;text-align:center}.num small{font:700 16px 'Nunito Sans',sans-serif}
+@media(max-width:760px){.play .wrap{grid-template-columns:minmax(0,1fr)}.party .cakebtn{max-width:320px}}
+.wrapit{width:100%;display:flex;align-items:center;gap:14px;border:0;border-radius:10px;background:#8A2D50;color:#fff;padding:12px 16px;font-weight:800;text-align:left;cursor:pointer}
+.wrapit svg{flex:none;width:44px}
+#gift{position:fixed;inset:0;z-index:40;width:100%;border:0;padding:0;background:#C92A62;color:#4A1428;cursor:pointer;opacity:0;transition:opacity .3s}
+#gift::before,#gift::after{content:"";position:absolute;background:linear-gradient(90deg,#E0AC22,#FFE08A 45%,#E0AC22);transition:transform .55s .1s cubic-bezier(.5,0,.2,1)}
+#gift::before{left:calc(50% - 32px);width:64px;top:0;bottom:0;transform:scaleY(0);transform-origin:top}
+#gift::after{top:calc(42% - 32px);height:64px;left:0;right:0;background:linear-gradient(#E0AC22,#FFE08A 45%,#E0AC22);transform:scaleX(0);transform-origin:left}
+#gift.on{opacity:1}#gift.on::before,#gift.on::after{transform:none}
+#gift svg{position:absolute;z-index:1;left:50%;top:42%;width:min(70vw,300px);translate:-50% -56%;scale:0;transition:scale .45s .6s cubic-bezier(.3,1.7,.5,1)}
+#gift.on svg{scale:1}
+#gift span{position:absolute;z-index:1;left:50%;top:62%;translate:-50%;width:max-content;max-width:84vw;background:#FFF7EF;border-radius:12px;padding:18px 26px;font-weight:700}
+#gift b{display:block;font:600 34px/1.1 Fredoka,sans-serif;color:#C92A62}
+</style>
+<section class="play paint" aria-labelledby="ptT"><div class="wrap">
+<div class="fig" id="fig"></div>
+<div><h2 id="ptT">Paint the teddy</h2><p>Dip the brush in a colour, then tap a part of the teddy. Her real kits come with plaster figures, 6 colours and a brush.</p>
+<div class="pots" id="pots" role="group" aria-label="Paint colours"></div>
+<div class="row"><button type="button" class="go" data-tab="kits">See the real kits</button><button type="button" class="alt" id="wash">Wash it off</button></div></div>
+</div></section>
+<section class="play party" id="party" aria-labelledby="pyT"><div class="wrap">
+<div><h2 id="pyT">One candle for each child</h2><p>Tap the cake for every child coming to the party. Sraksh packs the cake, the cupcakes and a painting kit for each of them.</p>
+<div class="num"><button type="button" id="less" aria-label="One child less">−</button><span id="kids" role="status"></span><button type="button" id="more" aria-label="One child more">+</button><small>children</small></div>
+<div class="row"><button type="button" class="go" id="plan"></button><button type="button" class="alt" id="blow">Blow the candles</button></div></div>
+<button type="button" class="cakebtn" id="cakebtn" aria-label="Add a candle"></button>
+</div></section>
 <style>
 .how{background:var(--blush)}
 .how .wrap{padding-block:28px}
@@ -141,6 +214,7 @@ footer small{display:block;width:100%;color:#C9AAB5}
 </ol>
 </div></section>
 <footer><div class="wrap">
+<button type="button" class="wrapit" id="wrapit"><svg viewBox="0 0 200 126" fill="#F7C948" aria-hidden="true"><path d="M100 60Q30-10 12 36Q4 74 100 66Z"/><path d="M100 60Q170-10 188 36Q196 74 100 66Z"/><path d="M96 66L58 122L84 116L100 72L116 116L142 122L104 66Z"/></svg>All done? Tie the ribbon.</button>
 <span><a id="ask" href="#" target="_blank" rel="noopener">Ask a question on WhatsApp</a></span>
 <span><a id="share" href="#" target="_blank" rel="noopener">Share Sraksh with a neighbour</a></span>
 <span>All muffins and cupcakes are eggless</span>
@@ -180,6 +254,7 @@ legend{font-weight:700;font-size:14px;padding:0;margin-bottom:4px}
 .hint{font-size:14px;color:var(--soft);margin:0}
 @media(max-width:420px){form{grid-template-columns:1fr}}
 </style>
+<button type="button" id="gift" aria-label="Open the box again" hidden><svg viewBox="0 0 200 126" aria-hidden="true"><g fill="#F7C948" stroke="#C48F12" stroke-width="3" stroke-linejoin="round"><path d="M100 60Q30-10 12 36Q4 74 100 66Z"/><path d="M100 60Q170-10 188 36Q196 74 100 66Z"/><path d="M96 66L58 122L84 116L100 72L116 116L142 122L104 66Z"/><rect x="84" y="44" width="32" height="36" rx="9"/></g></svg><span><b>Packed with love</b>Thank you from Sraksh. Tap to open.</span></button>
 <div class="bar" id="bar"><div class="wrap"><b id="barTxt"></b><button type="button" id="review">Review order</button></div></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
 <div class="panel">
@@ -233,15 +308,17 @@ let lbi=0;
 function lbShow(i){lbi=(i+GALLERY.length)%GALLERY.length;const g=GALLERY[lbi];$('lbImg').src=g.src;$('lbImg').alt=g.cap;$('lbCap').textContent=g.cap}
 function lbOpen(src){const i=GALLERY.findIndex(g=>g.src===src);if(i<0){$('lbImg').src=src;$('lbImg').alt='';$('lbCap').textContent=''}else lbShow(i);$('lb').classList.add('open');$('lbClose').focus()}
 let tab='all';
+const TIN={all:['jar','#8A4B33'],muffins:['muffin','#F0C36B'],cookies:['cookie','#C88A4A'],cakes:['cake','#F4A3BD'],kits:['kit','#F7C948'],boxes:['box','#C92A62']};
 const $=id=>document.getElementById(id);
 const rupee=n=>'₹'+n.toLocaleString('en-IN');
 
 function draw(){
- $('tabs').innerHTML=[{id:'all',name:'All'},...SECTIONS].map(s=>`<button type="button" data-tab="${s.id}" aria-pressed="${tab===s.id}">${esc(s.name)}</button>`).join('');
+ $('tabs').innerHTML=[{id:'all',name:'Everything'},...SECTIONS].map(s=>`<button type="button" data-tab="${s.id}" aria-pressed="${tab===s.id}"><span class="well">${art(...TIN[s.id])}</span><b>${esc(s.name)}</b></button>`).join('');
  $('menu').innerHTML=SECTIONS.filter(s=>tab==='all'||tab===s.id).map(s=>{
   const items=MENU.filter(m=>m.sec===s.id);
   return`<section class="cat" id="${s.id}"><h2>${esc(s.name)}</h2><p class="sub">${esc(s.sub)}</p>${s.id==='boxes'?'<p class="sample">New ideas. Prices are confirmed on WhatsApp.</p>':''}<div class="grid">${items.map(card).join('')}</div></section>`}).join('');
  sum();
+ $('party').hidden=!MENU.some(m=>/party/i.test(m.name));
  if(typeof showAgain==='function')showAgain();
 }
 function card(m){const q=cart[m.id]||0;
@@ -284,7 +361,7 @@ function link(){
 document.addEventListener('click',e=>{
  const z=e.target.closest('[data-zoom]');if(z){lbOpen(z.dataset.zoom);return}
  const b=e.target.closest('[data-inc],[data-dec],[data-tab]');if(!b)return;
- if(b.dataset.tab){e.preventDefault();tab=b.dataset.tab;draw();if(tab!=='all')$(tab)?.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:$('menu').offsetTop-80,behavior:'smooth'});return}
+ if(b.dataset.tab){e.preventDefault();tab=b.dataset.tab;const inTin=b.closest('#tabs');draw();if(inTin){$('tabs').querySelector(`[data-tab=${tab}]`).focus({preventScroll:true});return}if(tab!=='all')$(tab)?.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:$('menu').offsetTop-80,behavior:'smooth'});return}
  const id=b.dataset.inc||b.dataset.dec;cart[id]=Math.max(0,(cart[id]||0)+(b.dataset.inc?1:-1));if(!cart[id])delete cart[id];
  const y=window.scrollY;draw();window.scrollTo(0,y);
 });
@@ -313,7 +390,7 @@ try{const me=JSON.parse(localStorage.getItem('sraksh-me')||'{}');if(me.n)$('name
 fetch('menu.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
  if(j.notice)document.querySelector('.fest b').textContent=j.notice;
  const it=(j.items||[]).filter(x=>x&&x.name&&x.available!==false&&SECTIONS.some(s=>s.id===x.section));
- if(it.length){MENU=it.map((x,i)=>({id:'m'+i,sec:x.section,name:String(x.name),price:x.price==null||x.price===''?null:+x.price,note:String(x.note||''),art:String(x.art||'cookie'),col:String(x.colour||''),img:String(x.img||'')}));draw()}
+ if(it.length){const had=lines().map(x=>[x.m.name,x.q]);for(const k in cart)delete cart[k];MENU=it.map((x,i)=>({id:'m'+i,sec:x.section,name:String(x.name),price:x.price==null||x.price===''?null:+x.price,note:String(x.note||''),art:String(x.art||'cookie'),col:String(x.colour||''),img:String(x.img||'')}));had.forEach(([n,q])=>{const m=MENU.find(m=>m.name===n);if(m)cart[m.id]=q});draw()}
 }).catch(()=>{});
 $('track').innerHTML=GALLERY.map(g=>`<button type="button" class="shot" data-zoom="${esc(g.src)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" loading="lazy"><span>${esc(g.cap)}</span></button>`).join('');
 const step=d=>$('track').scrollBy({left:d*($('track').clientWidth*0.8),behavior:'smooth'});
@@ -323,7 +400,53 @@ $('lbPrev').onclick=()=>lbShow(lbi-1);$('lbNext').onclick=()=>lbShow(lbi+1);
 $('lbClose').onclick=()=>$('lb').classList.remove('open');
 $('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').classList.remove('open')});
 document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('open'))return;if(e.key==='Escape')$('lb').classList.remove('open');if(e.key==='ArrowRight')lbShow(lbi+1);if(e.key==='ArrowLeft')lbShow(lbi-1)});
-draw();
+
+/* ---------- oven: the dial shows her real cakes ---------- */
+const CAKES=GALLERY.filter(g=>/cake-(space|mermaid|rainbow|superhero|biryani|half-birthday|caramel|basketball)/.test(g.src));
+let ci=0,turn=0;
+$('dialbox').insertAdjacentHTML('afterbegin',CAKES.map((_,i)=>`<i style="transform:rotate(${i*360/CAKES.length}deg) translateY(-48px)"></i>`).join(''));
+function oven(fx){const g=CAKES[ci];$('ovenImg').src=g.src;$('ovenImg').alt=g.cap;$('glass').dataset.zoom=g.src;$('glass').setAttribute('aria-label','See a big photo: '+g.cap);$('lcd').textContent=g.cap;
+ $('dial').style.rotate=turn*360/CAKES.length+'deg';[...$('dialbox').querySelectorAll('i')].forEach((d,i)=>d.classList.toggle('on',i===ci));
+ if(fx){$('glass').classList.remove('bake');void $('glass').offsetWidth;$('glass').classList.add('bake')}
+ new Image().src=CAKES[(ci+1)%CAKES.length].src}
+$('dial').onclick=()=>{turn++;ci=turn%CAKES.length;oven(true)};
+/* puts a line in the order note, replacing an earlier one of the same kind */
+function noteLine(key,text){$('note').value=[...$('note').value.split('\n').filter(l=>l.trim()&&!l.startsWith(key)),key+text].join('\n')}
+function openWith(m,key,text){if(!cart[m.id])cart[m.id]=1;noteLine(key,text);draw();$('sheet').classList.add('open');$('closeSheet').focus()}
+$('like').onclick=()=>{const m=MENU.find(m=>m.sec==='cakes'&&/custom|designer/i.test(m.name))||MENU.find(m=>m.sec==='cakes');if(m)openWith(m,'Cake like the photo: ',CAKES[ci].cap)};
+
+/* ---------- paint the teddy ---------- */
+const PAINT=[['Red','#D62F2F'],['Yellow','#F5C518'],['Blue','#2450C8'],['Green','#1E8A55'],['Black','#2B2628'],['White','#FCFAF6']];
+let brush=0;
+const P=(n,d)=>`<path data-p="${n}" tabindex="0" role="button" aria-label="Paint the ${n}" d="${d}"/>`,C=(n,x,y,rx,ry=rx,a=0)=>`<ellipse data-p="${n}" tabindex="0" role="button" aria-label="Paint the ${n}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${a} ${x} ${y})"/>`;
+$('fig').innerHTML=`<svg viewBox="0 0 420 340"><ellipse cx="160" cy="322" rx="120" ry="12" fill="#E8DCCB"/>${C('left ear',98,52,30)}${C('right ear',222,52,30)}${C('left leg',98,272,38,44,24)}${C('right leg',222,272,38,44,-24)}${C('body',160,222,74,82)}${C('tummy',160,232,44,50)}${C('left arm',84,198,24,46,38)}${C('right arm',236,198,24,46,-38)}${C('head',160,96,78,68)}${C('nose patch',160,118,34,26)}${P('nose','M146 106Q160 98 174 106Q172 120 160 122Q148 120 146 106Z')}${P('bow tie','M160 168L122 150Q114 170 122 190ZM160 168L198 150Q206 170 198 190Z')}${C('left foot',84,292,20,17)}${C('right foot',236,292,20,17)}
+<g pointer-events="none"><circle cx="130" cy="86" r="6" fill="#5A4A44"/><circle cx="190" cy="86" r="6" fill="#5A4A44"/><path d="M160 122V130M147 131Q154 138 160 130Q166 138 173 131" stroke="#5A4A44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M104 74Q118 44 150 38" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/></g>
+<g transform="translate(346 118) rotate(12)">${P('top left wing','M-4 0Q-14-52-48-46Q-72-34-52-6Q-34 10-4 4Z')}${P('top right wing','M4 0Q14-52 48-46Q72-34 52-6Q34 10 4 4Z')}${P('bottom left wing','M-4 6Q-44 8-46 34Q-38 58-14 44Q-4 30-4 6Z')}${P('bottom right wing','M4 6Q44 8 46 34Q38 58 14 44Q4 30 4 6Z')}${C('butterfly body',0,4,6,30)}<path d="M-2-26Q-8-44-18-46M2-26Q8-44 18-46" stroke="#CFC4B6" stroke-width="3" fill="none"/></g></svg>`;
+function pots(){$('pots').innerHTML=PAINT.map(([n,c],i)=>`<button type="button" data-pot="${i}" aria-pressed="${i===brush}" aria-label="${n}" style="--c:${c}"></button>`).join('')}
+$('pots').onclick=e=>{const b=e.target.closest('[data-pot]');if(b){brush=+b.dataset.pot;pots();$('pots').children[brush].focus({preventScroll:true})}};
+const dab=e=>{const p=e.target.closest('[data-p]');if(p)p.style.fill=PAINT[brush][1]};
+$('fig').addEventListener('click',dab);$('fig').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dab(e)}});
+$('wash').onclick=()=>$('fig').querySelectorAll('[data-p]').forEach(p=>p.style.fill='');
+
+/* ---------- birthday candles ---------- */
+let kids=8;
+function party(){
+ const n=Math.min(kids,24),cols=['#C92A62','#2AA7AE','#FFF7EF','#7B4FC9'];
+ const rows=n>8?[Math.ceil(n/2),Math.floor(n/2)]:[n],W=206;
+ const candles=rows.map((k,ri)=>Array.from({length:k},(_,i)=>{const x=200+(i-(k-1)/2)*Math.min(30,W/k)+(ri&&rows[0]===k?7:0),y=ri?128:112,c=cols[(i+ri)%4];
+  return`<g transform="translate(${x.toFixed(1)} ${y})"><rect x="-4" y="-44" width="8" height="46" rx="2" fill="${c}"/><path d="M-4-34L4-40M-4-20L4-26M-4-6L4-12" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M0-44V-50" stroke="#4A1428" stroke-width="2"/><path class="fl" d="M0-72Q9-58 0-49Q-9-58 0-72Z" fill="#E8542A"/><path class="fl" d="M0-64Q5-56 0-50Q-5-56 0-64Z" fill="#FFF3C4"/><path class="smoke" d="M0-52Q-7-62 0-70Q7-78 0-86" stroke="#7A5562" stroke-width="4" fill="none" stroke-linecap="round"/></g>`}).join('')).join('');
+ $('cakebtn').innerHTML=`<svg viewBox="0 0 400 320" aria-hidden="true"><ellipse cx="200" cy="296" rx="184" ry="20" fill="#C48F12"/><ellipse cx="200" cy="288" rx="184" ry="20" fill="#FFF7EF"/><path d="M62 126V270Q62 292 200 292Q338 292 338 270V126Z" fill="#8A4B33"/><path d="M62 196Q200 222 338 196V214Q200 240 62 214Z" fill="#FFF1D6"/><ellipse cx="200" cy="126" rx="138" ry="32" fill="#FF8FB4"/><path d="M62 126Q62 158 200 158Q338 158 338 126V150Q330 178 314 156Q302 196 284 164Q268 184 252 166Q236 206 218 170Q200 186 184 170Q166 202 150 166Q134 182 118 164Q100 192 88 156Q70 176 62 150Z" fill="#FF8FB4"/><ellipse cx="200" cy="122" rx="124" ry="25" fill="#FFB3CB"/>${candles}</svg>`;
+ $('kids').textContent=kids;$('plan').textContent=`Plan a party for ${kids}`}
+const setKids=d=>{kids=Math.min(40,Math.max(1,kids+d));$('cakebtn').classList.remove('out');$('blow').textContent='Blow the candles';party()};
+$('cakebtn').onclick=$('more').onclick=()=>setKids(1);$('less').onclick=()=>setKids(-1);
+$('blow').onclick=()=>{const o=$('cakebtn').classList.toggle('out');$('blow').textContent=o?'Light them again':'Blow the candles'};
+const partyItem=()=>MENU.find(m=>/party/i.test(m.name));
+$('plan').onclick=()=>{const m=partyItem();if(m)openWith(m,'Party for ',kids+' children')};
+
+/* ---------- tie the ribbon ---------- */
+$('wrapit').onclick=()=>{const g=$('gift');g.hidden=false;void g.offsetWidth;g.classList.add('on');g.focus()};
+$('gift').onclick=()=>{$('gift').classList.remove('on');window.scrollTo(0,0);setTimeout(()=>{$('gift').hidden=true},320)};
+oven();pots();party();draw();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
